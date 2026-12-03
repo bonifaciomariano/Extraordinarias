@@ -133,12 +133,6 @@ function portada() {
       <div class="tbl-wrap hidden" id="tabla-wrap"><table class="tbl"><thead><tr><th>N°</th><th>Asunto</th><th>Mensaje</th><th>Expediente</th><th>Cámara / ubicación</th><th>Estado</th><th>Documentos</th></tr></thead><tbody id="tbody"></tbody></table></div>
       <p class="nota" id="contador" style="margin-top:10px" aria-live="polite"></p>
     </section>
-    <section aria-labelledby="h-nota"><h2 id="h-nota">Notas de lectura</h2>
-      <div class="callout"><b>Estado al ${esc(config.estado_al)}.</b> Fuentes: Boletín de asuntos a tratar de la Dirección de Información Parlamentaria (actualizado al 30-11-2026), Sistema Legislativo HSN y los documentos oficiales enlazados en cada asunto.</div>
-      <dl class="faq"><dt>Documentos</dt><dd>Cada documento se muestra tal como fue publicado, en su formato original (PDF). El visor indica si el archivo es idéntico al original o una copia dividida o comprimida.</dd>
-      <dt>Pliegos</dt><dd>El asunto 11 es una lista abierta que tramita en la Comisión de Acuerdos. La tarjeta muestra el resumen en vivo cuando está disponible; si no, una instantánea con su fecha.</dd>
-      <dt>Por verificar</dt><dd>Todo dato que no pudo confirmarse en una fuente se marca en ámbar como “Por verificar”.</dd></dl>
-    </section>
   </main>`;
   const pintar = () => {
     const l = temario.filter((a) => (est.filtro === 'todos' || a.ubicacion === est.filtro) &&
@@ -159,12 +153,13 @@ function portada() {
 
 function detalle(a) {
   const ds = (a.documentos || []).map((id) => docsPorId[id]).filter(Boolean);
+  const verPeso = !a.grupo_documentos; // el asunto del Acuerdo con EE.UU. no muestra el peso de los archivos
   const mb = (b) => (b / 1048576 < 0.1 ? '< 0,1' : (b / 1048576).toFixed(1).replace('.', ',')) + ' MB';
   $('#app').innerHTML = `<main class="wrap detalle" id="principal">
     <a class="volver" href="#/">← Volver al temario</a>
     <section><h1>Asunto ${a.n}</h1>${tarjeta(a, true)}</section>
-    ${ds.length ? `<section><h2>Documentos</h2><div class="tbl-wrap"><table class="tbl tbl-docs"><thead><tr><th>Documento</th><th>Tipo</th><th>Fecha</th><th>Páginas</th><th>Tamaño</th><th>Fuente</th></tr></thead><tbody>
-      ${ds.map((d) => `<tr><td>${d.archivo ? `<a href="${rutaDoc(a, d)}">${esc(d.titulo)}</a>` : `${esc(d.titulo)} <span class="verif">Pendiente de carga</span>`}</td><td>${esc(d.tipo.replace(/_/g, ' '))}</td><td>${esc(d.fecha_documento || 'por verificar')}</td><td>${d.paginas ?? '—'}</td><td>${d.bytes ? mb(d.bytes) : '—'}</td><td>${esc(d.fuente_nombre)}</td></tr>`).join('')}
+    ${ds.length ? `<section><h2>Documentos</h2><div class="tbl-wrap"><table class="tbl tbl-docs"><thead><tr><th>Documento</th><th>Tipo</th><th>Fecha</th><th>Páginas</th>${verPeso ? '<th>Tamaño</th>' : ''}<th>Fuente</th></tr></thead><tbody>
+      ${ds.map((d) => `<tr><td>${d.archivo ? `<a href="${rutaDoc(a, d)}">${esc(d.titulo)}</a>` : `${esc(d.titulo)} <span class="verif">Pendiente de carga</span>`}</td><td>${esc(d.tipo.replace(/_/g, ' '))}</td><td>${esc(d.fecha_documento || 'por verificar')}</td><td>${d.paginas ?? '—'}</td>${verPeso ? `<td>${d.bytes ? mb(d.bytes) : '—'}</td>` : ''}<td>${esc(d.fuente_nombre)}</td></tr>`).join('')}
     </tbody></table></div></section>` : ''}
   </main>`;
 }
