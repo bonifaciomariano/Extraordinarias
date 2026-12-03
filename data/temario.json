@@ -204,7 +204,7 @@
     ],
     "ubicacion": "diputados",
     "camara_actual": "Diputados (revisora)",
-    "estado": "Con media sanción · en Diputados",
+    "estado": "Con media sanción · con dictamen en Diputados",
     "recorrido": "sen",
     "pasos": [
       "Comisiones",
@@ -226,7 +226,7 @@
       },
       {
         "rotulo": "Diputados",
-        "texto": "En proceso de carga, todavía sin ficha en Diputados"
+        "texto": "Dictamen de comisión el 02-12-2026 (todavía sin Orden del Día publicada)"
       }
     ],
     "documentos": [
@@ -278,7 +278,7 @@
     ],
     "ubicacion": "diputados",
     "camara_actual": "Diputados (revisora)",
-    "estado": "Con media sanción · en Diputados",
+    "estado": "Con media sanción · con dictamen en Diputados",
     "recorrido": "sen",
     "pasos": [
       "Comisiones",
@@ -300,7 +300,7 @@
       },
       {
         "rotulo": "Diputados",
-        "texto": "Giro: Intereses Marítimos, Fluviales, Pesqueros y Portuarios, Transportes y Presupuesto y Hacienda"
+        "texto": "Giro: Intereses Marítimos, Fluviales, Pesqueros y Portuarios, Transportes y Presupuesto y Hacienda · Dictamen de comisión el 02-12-2026 (todavía sin Orden del Día publicada)"
       }
     ],
     "documentos": [
@@ -344,7 +344,7 @@
     ],
     "ubicacion": "diputados",
     "camara_actual": "Diputados (revisora)",
-    "estado": "Con media sanción · en Diputados",
+    "estado": "Con media sanción · con dictamen en Diputados",
     "recorrido": "sen",
     "pasos": [
       "Comisiones",
@@ -366,7 +366,7 @@
       },
       {
         "rotulo": "Diputados",
-        "texto": "Giro: Energía y Combustibles, Presupuesto y Hacienda y Agricultura y Ganadería"
+        "texto": "Giro: Energía y Combustibles, Presupuesto y Hacienda y Agricultura y Ganadería · Dictamen de comisión el 02-12-2026 (todavía sin Orden del Día publicada)"
       }
     ],
     "documentos": [

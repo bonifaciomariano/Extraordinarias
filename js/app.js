@@ -103,10 +103,10 @@ function composicionHtml() {
   const c = {}; temario.forEach((a) => (c[a.ubicacion] = (c[a.ubicacion] || 0) + 1));
   const max = Math.max(...Object.values(c));
   const nv = temario.filter((a) => !a.verificado).map((a) => a.n);
-  return Object.keys(GRUPOS).map((g) => {
+  return Object.keys(GRUPOS).filter((g) => g !== 'pliegos').map((g) => {
     const n = c[g] || 0;
     return `<div class="row" title="${esc(GRUPOS[g].nombre)}: ${n}"><div class="lab">${esc(GRUPOS[g].nombre)}</div><div class="track"><div class="seg" style="width:${(n / max) * 100}%;background:${GRUPOS[g].color}"></div></div><div class="val">${n}</div></div>`;
-  }).join('') + `<div class="nota" style="margin-top:8px">Ubicación según lo relevado al ${esc(config.estado_al)}. “En Diputados” incluye los asuntos de origen en esa cámara y los sancionados por el Senado.${nv.length ? ` Ubicación por verificar en los asuntos ${nv.join(' y ')}.` : ''}</div>`;
+  }).join('') + `<div class="nota" style="margin-top:8px">Ubicación según lo relevado al ${esc(config.estado_al)}. “En Diputados” incluye los asuntos de origen en esa cámara y los sancionados por el Senado. Los pliegos (asunto 11) no se cuentan acá: son una lista abierta de acuerdos en la Comisión de Acuerdos, no un único proyecto.${nv.length ? ` Ubicación por verificar en los asuntos ${nv.join(' y ')}.` : ''}</div>`;
 }
 
 function portada() {
