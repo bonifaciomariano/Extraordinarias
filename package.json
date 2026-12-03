@@ -1,0 +1,15 @@
+{
+  "name": "seguimiento-extraordinarias-2026",
+  "private": true,
+  "type": "module",
+  "description": "Micrositio estático de seguimiento del temario de las Sesiones Extraordinarias 2026",
+  "scripts": {
+    "servir": "node scripts/servir.js",
+    "manifiesto": "node scripts/manifiesto.js",
+    "validar": "node scripts/validar-datos.js",
+    "test": "node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}
