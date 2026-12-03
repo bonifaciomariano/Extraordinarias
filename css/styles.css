@@ -180,6 +180,7 @@ footer .wrap{display:flex;justify-content:space-between;font-style:italic;font-w
 .v-busqueda li button{width:100%;text-align:left;font-family:inherit;font-size:12px;padding:6px 8px;border:1px solid var(--azul-claro);background:var(--fondo);border-radius:5px;cursor:pointer}
 .v-busqueda mark{background:#ffe08a}
 .v-lienzo{flex:1;overflow:auto;padding:18px;display:flex;justify-content:safe center;align-items:flex-start;min-width:0}
+.v-paginas{display:flex;flex-direction:column;align-items:center;gap:12px;flex:none}
 .v-pagina{position:relative;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.5);flex:none}
 .v-pagina canvas{display:block}
 .v-estado{position:absolute;left:0;right:0;top:40%;text-align:center;color:#cfd6df;font-size:13px;pointer-events:none}

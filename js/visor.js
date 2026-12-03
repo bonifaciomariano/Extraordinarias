@@ -15,7 +15,7 @@ const mb = (b) => (b / 1048576 < 0.1 ? 'menos de 0,1 MB' : (b / 1048576).toFixed
 export function cerrarVisor() {
   const v = document.getElementById('visor');
   if (v.hidden) return;
-  if (S) { S.cancelado = true; S.tarea?.cancel?.(); S.pdf?.destroy?.(); document.removeEventListener('keydown', S.teclas, true); }
+  if (S) { liberarTodas(); S.cancelado = true; S.tarea?.cancel?.(); S.pdf?.destroy?.(); document.removeEventListener('keydown', S.teclas, true); }
   S = null; v.hidden = true; v.innerHTML = '';
   document.body.classList.remove('visor-abierto');
   previo?.focus?.(); previo = null;
@@ -60,7 +60,7 @@ export async function abrirVisor({ doc, pagina, base, volver, toast }) {
     </aside>
   </div>`;
 
-  S = { doc, base, volver, toast, pag: 1, rot: 0, zoom: 'ancho', escala: 1, cancelado: false, tarea: null, vpPag1: null, resultados: [], q: '' };
+  S = { doc, base, volver, toast, pag: 1, rot: 0, zoom: 'ancho', escala: 1, cancelado: false, tarea: null, vpPag1: null, resultados: [], q: '', tam: {}, tam1: null, cajas: [], tops: [], hechas: new Map(), paginas: null, base: 0 };
   const $ = (s) => v.querySelector(s);
   S.$ = $;
   $('#v-cerrar').onclick = () => salir();
@@ -83,8 +83,8 @@ export async function abrirVisor({ doc, pagina, base, volver, toast }) {
     const enCampo = /INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); salir(); return; }
     if (enCampo) return;
-    if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); irA(S.pag + 1); }
-    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); irA(S.pag - 1); }
+    if (['ArrowRight'].includes(e.key)) { e.preventDefault(); irA(S.pag + 1); }
+    else if (['ArrowLeft'].includes(e.key)) { e.preventDefault(); irA(S.pag - 1); }
     else if (e.key === 'Home') { e.preventDefault(); irA(1); }
     else if (e.key === 'End') { e.preventDefault(); irA(S.doc.paginas); }
     else if (e.key === '+' || e.key === '=') zoomPaso(1);
@@ -112,7 +112,7 @@ export async function abrirVisor({ doc, pagina, base, volver, toast }) {
     const pdf = await tarea.promise;
     if (S?.doc !== doc) { pdf.destroy(); return; }
     S.pdf = pdf; S.lib = lib;
-    S.vpPag1 = (await pdf.getPage(1)).getViewport({ scale: 1 });
+    S.vpPag1 = (await pdf.getPage(1)).getViewport({ scale: 1 }); S.tam1 = { w: S.vpPag1.width, h: S.vpPag1.height };
     S.pag = Math.min(Math.max(1, pagina), pdf.numPages);
     await dibujar();
   } catch (err) {
@@ -126,7 +126,10 @@ function salir() { const d = S?.volver || '#/'; cerrarVisor(); location.hash = d
 function irA(n, sync = true) {
   if (!S?.pdf) { if (S) S.pag = n; return; }
   n = Math.min(Math.max(1, Math.round(n) || 1), S.pdf.numPages);
-  S.pag = n; dibujar(); if (sync) { /* nada */ }
+  S.pag = n;
+  S.saltoHasta = Date.now() + 250; // ignora el scroll que provoca este salto
+  S.$('#v-lienzo').scrollTop = Math.max(0, S.base + S.tops[n - 1] - 8);
+  mostrarPag(); actualizarVisibles();
 }
 
 function zoomPaso(d) {
@@ -144,51 +147,109 @@ function actualizarHash() {
   history.replaceState(null, '', base + '?p=' + S.pag);
 }
 
-async function dibujar() {
-  if (!S?.pdf) return;
-  const mi = ++S.ticket || (S.ticket = 1);
-  const { pdf, $ } = S;
-  S.tarea?.cancel?.();
-  const pagina = await pdf.getPage(S.pag);
-  if (!S || mi !== S.ticket) return;
-  const lienzo = $('#v-lienzo');
-  const vp1 = pagina.getViewport({ scale: 1, rotation: (pagina.rotate + S.rot) % 360 });
-  const dispW = lienzo.clientWidth - 36, dispH = lienzo.clientHeight - 36;
-  let escala = Number(S.zoom);
-  if (S.zoom === 'ancho') escala = dispW / vp1.width;
-  else if (S.zoom === 'pagina') escala = Math.min(dispW / vp1.width, dispH / vp1.height);
-  escala = Math.max(0.1, Math.min(escala, 6)); S.escala = escala;
-  const vp = pagina.getViewport({ scale: escala, rotation: (pagina.rotate + S.rot) % 360 });
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  const cont = document.createElement('div');
-  cont.className = 'v-pagina'; cont.style.width = vp.width + 'px'; cont.style.height = vp.height + 'px';
-  const cv = document.createElement('canvas');
-  cv.width = Math.floor(vp.width * dpr); cv.height = Math.floor(vp.height * dpr);
-  cv.style.width = vp.width + 'px'; cv.style.height = vp.height + 'px';
-  cont.append(cv);
-  const tl = document.createElement('div'); tl.className = 'textLayer'; cont.append(tl);
-  lienzo.replaceChildren(cont);
-  lienzo.scrollTop = 0;
-
+const GAP = 12;
+const dimsBase = (n) => { const t = S.tam[n] || S.tam1; return S.rot % 180 ? { w: t.h, h: t.w } : t; };
+function recalcTops() { let y = 0; S.tops = S.cajas.map((c) => { const t = y; y += parseFloat(c.style.height) + GAP; return t; }); }
+function idxEn(y) { // índice de la página que contiene la posición y (relativa al contenedor de páginas)
+  let lo = 0, hi = S.tops.length - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (S.tops[m] <= y) lo = m; else hi = m - 1; }
+  return lo;
+}
+function mostrarPag() {
+  const { $, pdf } = S;
   $('#v-num').value = S.pag;
   $('#v-ant').disabled = S.pag <= 1; $('#v-sig').disabled = S.pag >= pdf.numPages;
-  if (S.zoom !== 'ancho' && S.zoom !== 'pagina') { const o = [...$('#v-zoom').options].find((x) => Math.abs(Number(x.value) - escala) < 0.01); if (o) $('#v-zoom').value = o.value; }
-  actualizarHash(); marcarMini();
+  marcarMini();
+  clearTimeout(S.th); S.th = setTimeout(() => { if (S) actualizarHash(); }, 150);
+}
 
-  const tarea = pagina.render({ canvasContext: cv.getContext('2d'), viewport: vp, transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null });
-  S.tarea = tarea;
-  try { await tarea.promise; } catch (e) { if (e?.name === 'RenderingCancelledException') return; throw e; }
-  if (!S || mi !== S.ticket) return;
-  if (S.doc.tiene_capa_de_texto) {
-    try {
-      const texto = await pagina.getTextContent();
-      if (!S || mi !== S.ticket) return;
-      tl.style.setProperty('--scale-factor', vp.scale); tl.style.setProperty('--total-scale-factor', vp.scale);
-      const capa = new S.lib.TextLayer({ textContentSource: texto, container: tl, viewport: vp });
-      await capa.render();
-      resaltar(tl);
-    } catch { /* la imagen sigue siendo legible */ }
+// Maqueta todas las páginas como cajas del tamaño correcto y dibuja solo las cercanas a la vista (desplazamiento continuo).
+async function dibujar() {
+  if (!S?.pdf) return;
+  const { $ } = S;
+  const lienzo = $('#v-lienzo');
+  const objetivo = S.pag;
+  liberarTodas();
+  const d1 = dimsBase(1);
+  const dispW = lienzo.clientWidth - 36, dispH = lienzo.clientHeight - 36;
+  let escala = Number(S.zoom);
+  if (S.zoom === 'ancho') escala = dispW / d1.w;
+  else if (S.zoom === 'pagina') escala = Math.min(dispW / d1.w, dispH / d1.h);
+  escala = Math.max(0.1, Math.min(escala, 6)); S.escala = escala;
+  if (!S.paginas) {
+    S.paginas = document.createElement('div'); S.paginas.className = 'v-paginas';
+    for (let n = 1; n <= S.pdf.numPages; n++) { const c = document.createElement('div'); c.className = 'v-pagina'; c.dataset.n = n; S.cajas.push(c); }
+    S.paginas.append(...S.cajas);
+    lienzo.addEventListener('scroll', alScroll, { passive: true });
+  }
+  S.cajas.forEach((c, i) => { const d = dimsBase(i + 1); c.style.width = d.w * escala + 'px'; c.style.height = d.h * escala + 'px'; });
+  lienzo.replaceChildren(S.paginas);
+  recalcTops();
+  S.base = S.paginas.getBoundingClientRect().top - lienzo.getBoundingClientRect().top + lienzo.scrollTop;
+  if (S.zoom !== 'ancho' && S.zoom !== 'pagina') { const o = [...$('#v-zoom').options].find((x) => Math.abs(Number(x.value) - escala) < 0.01); if (o) $('#v-zoom').value = o.value; }
+  irA(objetivo);
+}
+
+function alScroll() {
+  if (!S?.pdf || S.raf) return;
+  S.raf = requestAnimationFrame(() => {
+    if (!S) return;
+    S.raf = 0;
+    actualizarVisibles();
+    if (Date.now() < (S.saltoHasta || 0)) return;
+    const l = S.$('#v-lienzo');
+    const n = idxEn(Math.max(0, l.scrollTop - S.base + Math.min(l.clientHeight / 3, 250))) + 1;
+    if (n !== S.pag) { S.pag = n; mostrarPag(); }
+  });
+}
+
+function actualizarVisibles() {
+  const l = S.$('#v-lienzo');
+  const top = l.scrollTop - S.base, h = l.clientHeight;
+  const a = idxEn(Math.max(0, top - h)), b = idxEn(Math.max(0, top + 2 * h));
+  for (let i = a; i <= b; i++) dibujarPagina(i + 1);
+  for (const n of [...S.hechas.keys()]) if (n - 1 < a - 4 || n - 1 > b + 4) liberar(n);
+}
+
+function liberar(n) {
+  const r = S.hechas.get(n); if (!r) return;
+  r.tarea?.cancel?.(); S.hechas.delete(n); S.cajas[n - 1].replaceChildren();
+}
+function liberarTodas() { if (S?.hechas) for (const n of [...S.hechas.keys()]) liberar(n); }
+
+async function dibujarPagina(n) {
+  const clave = S.escala + '|' + S.rot;
+  if (S.hechas.get(n)?.clave === clave) return;
+  const reg = { clave, tarea: null };
+  S.hechas.set(n, reg);
+  const vigente = () => S && S.hechas.get(n) === reg;
+  try {
+    const pagina = await S.pdf.getPage(n);
+    if (!vigente()) return;
+    const rotation = (pagina.rotate + S.rot) % 360;
+    const vp = pagina.getViewport({ scale: S.escala, rotation });
+    const caja = S.cajas[n - 1];
+    if (Math.abs(parseFloat(caja.style.height) - vp.height) > 1 || Math.abs(parseFloat(caja.style.width) - vp.width) > 1) {
+      const v1 = pagina.getViewport({ scale: 1 }); S.tam[n] = { w: v1.width, h: v1.height };
+      caja.style.width = vp.width + 'px'; caja.style.height = vp.height + 'px'; recalcTops();
+    }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cv = document.createElement('canvas');
+    cv.width = Math.floor(vp.width * dpr); cv.height = Math.floor(vp.height * dpr);
+    cv.style.width = vp.width + 'px'; cv.style.height = vp.height + 'px';
+    const tl = document.createElement('div'); tl.className = 'textLayer';
+    caja.replaceChildren(cv, tl);
+    reg.tarea = pagina.render({ canvasContext: cv.getContext('2d'), viewport: vp, transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null });
+    await reg.tarea.promise;
+    if (!vigente() || !S.doc.tiene_capa_de_texto) return;
+    const texto = await pagina.getTextContent();
+    if (!vigente()) return;
+    tl.style.setProperty('--scale-factor', vp.scale); tl.style.setProperty('--total-scale-factor', vp.scale);
+    await new S.lib.TextLayer({ textContentSource: texto, container: tl, viewport: vp }).render();
+    resaltar(tl);
+  } catch (e) {
+    if (e?.name === 'RenderingCancelledException') return;
+    if (vigente()) S.hechas.delete(n);
   }
 }
 
