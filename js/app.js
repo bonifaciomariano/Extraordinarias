@@ -1,10 +1,10 @@
 import { abrirVisor, cerrarVisor } from './visor.js';
-import { cargarPliegos } from './pliegos.js';
+import { cargarPliegos, resumir, montarPliegos, datosAl } from './pliegos.js';
 
 const BASE = new URL('../', import.meta.url).href;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const getJSON = async (p) => (await fetch(BASE + p)).json();
+const getJSON = async (p) => (await fetch(BASE + p, { cache: 'no-cache' })).json(); // revalida siempre: los datos nuevos se ven sin esperar la caché
 
 const GRUPOS = {
   diputados: { nombre: 'En Diputados', color: '#1B5EA2' },
@@ -14,7 +14,7 @@ const GRUPOS = {
 };
 const FILTROS = [['todos', 'Todos'], ['diputados', 'Diputados'], ['senado', 'Senado'], ['sin_ingresar', 'A enviar por el PEN'], ['pliegos', 'Pliegos']];
 
-let config, temario, docs, docsPorId, pliegos;
+let config, temario, docs, docsPorId, pliegos, pliegosDatos, vistaPj;
 const est = { filtro: 'todos', texto: '', vista: 'cards' };
 
 /* ---------- Piezas ---------- */
@@ -54,12 +54,11 @@ function botonesDocs(a) {
 }
 function pliegosBox() {
   if (!pliegos) return '<div class="obs">Cargando resumen de pliegos…</div>';
-  const p = pliegos, vivo = p.origen === 'vivo';
-  return `<div class="obs"><b>Pliegos judiciales</b><span class="origen-dato ${vivo ? 'vivo' : 'inst'}">${vivo ? 'en vivo' : 'instantánea'}</span>
+  const p = pliegos;
+  return `<div class="obs"><b>Pliegos judiciales</b>
     <div class="pliegos-resumen" style="margin-top:8px"><div><b>${p.total}</b>total</div><div><b>${p.sancionados}</b>con acuerdo prestado</div><div><b>${p.en_comision}</b>en comisión</div><div><b>${p.con_od ?? 0}</b>con orden del día</div><div><b>${p.rechazados ?? 0}</b>rechazados</div></div>
-    <span class="nota">Datos generados al ${esc(p.generado_al)}.</span></div>`;
+    <span class="nota">Datos al ${esc(datosAl(pliegosDatos))}.</span></div>`;
 }
-const urlPliegos = () => (pliegos?.fuente_url || 'https://prosecretaria-parlamentaria-hsn.github.io/hsn-sistema-legislativo/#pliegos');
 
 function tarjeta(a, detalle = false) {
   const tit = detalle ? esc(a.titulo) : `<a href="#/asunto/${a.n}">${esc(a.titulo)}</a>`;
@@ -72,7 +71,7 @@ function tarjeta(a, detalle = false) {
     ${stepper(a)}${hitos(a)}${votoCamara(a.votacion_diputados, 'Diputados', 'Diputados')}${votoCamara(a.votacion_senado, 'el Senado', 'Senado')}
     ${a.notas ? `<div class="obs ${a.verificado ? '' : 'ambar'}">${esc(a.notas)}</div>` : ''}
     ${a.ubicacion === 'pliegos' ? pliegosBox() : ''}
-    <div class="card-foot">${pill(a)}${a.ubicacion === 'pliegos' ? `<a class="link-btn" href="${esc(urlPliegos())}" target="_blank" rel="noopener">Abrir pliegos en HSN ↗</a>` : botonesDocs(a)}</div>
+    <div class="card-foot">${pill(a)}${a.ubicacion === 'pliegos' ? `<a class="link-btn" href="#/pliegos">Ver pliegos →</a>` : botonesDocs(a)}</div>
     <div class="nota">Actualizado al ${esc(a.actualizado)}</div>
   </article>`;
 }
@@ -80,7 +79,7 @@ function tarjeta(a, detalle = false) {
 function filas(lista) {
   return lista.map((a) => `<tr><td><b>${a.n}</b></td><td><a href="#/asunto/${a.n}">${esc(a.titulo)}</a></td><td>${esc(a.mensaje || '—')}</td>
     <td>${a.expedientes.map((e) => esc(e.numero)).join('<br>') || '—'}</td><td>${esc(a.camara_actual)}</td><td>${pill(a)}</td>
-    <td>${a.ubicacion === 'pliegos' ? `<a class="link-btn" href="${esc(urlPliegos())}" target="_blank" rel="noopener">HSN ↗</a>` : botonesDocs(a)}</td></tr>`).join('');
+    <td>${a.ubicacion === 'pliegos' ? `<a class="link-btn" href="#/pliegos">Ver pliegos →</a>` : botonesDocs(a)}</td></tr>`).join('');
 }
 
 /* ---------- Pantallas ---------- */
@@ -173,6 +172,21 @@ let ultimo = '';
 async function rutear() {
   const { partes, p } = parsear();
   const [t, n, sub, id] = partes;
+  if (t === 'pliegos') {
+    cerrarVisor();
+    if (ultimo !== 'pliegos') {
+      ultimo = 'pliegos'; window.scrollTo(0, 0);
+      document.title = `Pliegos judiciales · ${config.nombre_sitio}`;
+      $('#app').innerHTML = '<main class="wrap detalle" id="principal"><div id="pj-raiz"><p class="nota">Cargando pliegos…</p></div></main>';
+      vistaPj = null;
+      if (!pliegosDatos) pliegosDatos = await cargarPliegos(BASE);
+      if (ultimo !== 'pliegos') return;
+      if (!pliegosDatos) { $('#pj-raiz').innerHTML = '<a class="volver" href="#/">← Volver al temario</a><p>No hay datos de pliegos disponibles por el momento.</p>'; return; }
+      vistaPj = montarPliegos($('#pj-raiz'), pliegosDatos, { navegar: (slug) => { location.hash = slug ? `#/pliegos/${slug}` : '#/pliegos'; } });
+    }
+    if (vistaPj) n ? vistaPj.abrir(n) : vistaPj.cerrar();
+    return;
+  }
   const asunto = t === 'asunto' ? temario.find((a) => String(a.n) === n) : null;
   const base = t === 'asunto' && asunto ? `asunto/${asunto.n}` : '';
   if (t === 'asunto' && !asunto) { location.replace('#/'); return; }
@@ -204,7 +218,7 @@ function toast(m) { const e = $('#toast'); e.textContent = m; e.hidden = false; 
   $('#pie-estado').textContent = `Estado al ${config.estado_al}`;
   window.addEventListener('hashchange', rutear);
   await rutear();
-  cargarPliegos(BASE).then((p) => { pliegos = p; ultimoRepintar(); });
+  cargarPliegos(BASE).then((d) => { if (!d) return; pliegosDatos = d; pliegos = resumir(d); if (parsear().partes[0] !== 'pliegos') ultimoRepintar(); });
 })();
 
 function ultimoRepintar() {

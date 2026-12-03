@@ -23,7 +23,7 @@ Settings → Pages → Source: *Deploy from a branch* → rama `main`, carpeta `
 - **Agregar un asunto:** nuevo objeto en `data/temario.json` con los mismos campos; los KPI y los gráficos se calculan solos.
 - **Agregar un documento:** copiar el PDF a `pdf/`, agregar su entrada en `data/documentos.json` (con `"archivo": "pdf/xxx.pdf"` y `"origen"`), listar su `id` en `documentos` del asunto, y ejecutar `node scripts/manifiesto.js` (calcula páginas, tamaño y sha256) y `npm run validar`.
 - **PDF grande (> ~40 MB):** dividir sin alterar páginas con `scripts/preparar-pdf.sh ENTRADA.pdf pdf/salida.pdf 47-63` (usa qpdf). GitHub avisa a 50 MB y bloquea a 100 MB; no usar Git LFS. Los originales viven en `fuentes/`, que **no se sube** (está en `.gitignore`).
-- **Pliegos:** el resumen intenta leer `PLIEGOS_DATA` de la página del Sistema Legislativo HSN y, si falla, usa `data/pliegos.json` (instantánea). Recomendación: que el repo de HSN publique un `data/pliegos-resumen.json` liviano al generar su sitio, para reemplazar la lectura del HTML.
+- **Pliegos:** la sección `#/pliegos` lee `data/pliegos_data.json`, que se actualiza sola dos veces por día (9:00 y 22:00 de Argentina) con `.github/workflows/pliegos.yml` → `scripts/sincronizar_pliegos.py`. Ese script baja la planilla maestra (repo `Pliegos-Poder-Judicial`) y lo que informa el Senado (`data/pliegos_senado.json` del repo de HSN), los combina y guarda el resultado solo si hubo cambios. También se puede correr a mano desde la pestaña Actions (*Run workflow*) o con `python scripts/sincronizar_pliegos.py`. Si una descarga falla, queda la última copia buena.
 
 ## Visor de PDF
 

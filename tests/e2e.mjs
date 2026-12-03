@@ -24,7 +24,7 @@ if (!vivo) await pag.route('**/prosecretaria-parlamentaria-hsn.github.io/**', (r
 await pag.goto(URL); await pag.waitForSelector('.card');
 ok((await pag.locator('.card').count()) === 13, '13 tarjetas');
 ok((await pag.locator('.kpi .n').first().textContent()) === '13', 'KPI total = 13');
-ok(await pag.locator('.origen-dato.inst').count() > 0 || vivo, 'Pliegos: instantánea cuando no hay red a HSN');
+ok(await pag.locator('.pliegos-resumen').count() > 0, 'Pliegos: resumen con datos propios');
 await pag.click('[data-f="senado"]'); ok((await pag.locator('.card').count()) === 4, 'Filtro Senado = 4');
 await pag.click('[data-f="todos"]');
 await pag.fill('#q', '0102-PE'); ok((await pag.locator('.card').count()) === 1, 'Buscador por expediente');

@@ -11,7 +11,7 @@ const err = (m) => errores.push(m);
 const temario = leer('data/temario.json');
 const docs = leer('data/documentos.json');
 const config = leer('data/config.json');
-const pliegos = leer('data/pliegos.json');
+const pliegos = leer('data/pliegos_data.json');
 
 const UBIC = ['diputados', 'senado', 'sin_ingresar', 'pliegos'];
 const TIPOS = ['texto_media_sancion', 'orden_del_dia', 'dictamen', 'mensaje', 'decreto', 'tratado', 'otro'];
@@ -20,7 +20,8 @@ const ids = new Set(docs.map((d) => d.id));
 if (ids.size !== docs.length) err('Hay ids repetidos en documentos.json');
 
 for (const k of ['nombre_sitio', 'entidad', 'texto_pie', 'logo']) if (!(k in config)) err(`config.json: falta ${k}`);
-for (const k of ['generado_al', 'total', 'sancionados', 'en_comision']) if (!(k in pliegos)) err(`pliegos.json: falta ${k}`);
+for (const k of ['generado_al', 'total', 'pliegos']) if (!(k in pliegos)) err(`pliegos_data.json: falta ${k}`);
+if (!Array.isArray(pliegos.pliegos) || !pliegos.pliegos.length) err('pliegos_data.json: sin pliegos');
 
 const ns = new Set();
 for (const a of temario) {
