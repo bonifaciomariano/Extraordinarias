@@ -87,7 +87,35 @@
     "decreto": "1433",
     "verificado": true,
     "actualizado": "03-12-2026",
-    "notas": ""
+    "notas": "",
+    "votacion_diputados": {
+      "fecha": "27-11-2026",
+      "tipo": "En general",
+      "mayoria": "Simple",
+      "resultado": "Afirmativo",
+      "afirmativos": 137,
+      "negativos": 111,
+      "abstenciones": 3,
+      "ausentes": 5,
+      "fuente": "https://votaciones.hcdn.gob.ar/votacion/6068",
+      "particular": [
+        6069,
+        6070,
+        6071,
+        6072,
+        6073,
+        6074,
+        6075,
+        6076,
+        6077,
+        6078,
+        6079,
+        6080,
+        6081,
+        6082
+      ],
+      "nota": "Según el acta, el diputado Cisneros manifestó a viva voz que había votado afirmativamente por error y que su voto era negativo."
+    }
   },
   {
     "n": 3,
@@ -142,7 +170,23 @@
     "decreto": "1433",
     "verificado": true,
     "actualizado": "03-12-2026",
-    "notas": ""
+    "notas": "",
+    "votacion_diputados": {
+      "fecha": "24-06-2026",
+      "tipo": "En general",
+      "mayoria": "Simple",
+      "resultado": "Afirmativo",
+      "afirmativos": 130,
+      "negativos": 106,
+      "abstenciones": 7,
+      "ausentes": 13,
+      "fuente": "https://votaciones.hcdn.gob.ar/votacion/5956",
+      "particular": [
+        5957,
+        5958,
+        5959
+      ]
+    }
   },
   {
     "n": 4,
@@ -471,7 +515,18 @@
     "decreto": "1433",
     "verificado": true,
     "actualizado": "03-12-2026",
-    "notas": ""
+    "notas": "",
+    "votacion_diputados": {
+      "fecha": "20-05-2026",
+      "tipo": "En general y en particular",
+      "mayoria": "Simple",
+      "resultado": "Afirmativo",
+      "afirmativos": 138,
+      "negativos": 96,
+      "abstenciones": 9,
+      "ausentes": 13,
+      "fuente": "https://votaciones.hcdn.gob.ar/votacion/5919"
+    }
   },
   {
     "n": 9,
