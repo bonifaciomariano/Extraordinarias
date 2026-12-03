@@ -33,10 +33,9 @@ Nota técnica: se usa `disableStream: true` (en lugar de `false`) porque con str
 
 ## Documentos
 
-Los 23 documentos están cargados. El archivo de 2.086 páginas del PE 367/26 se dividió por instrumento (nota/mensaje/proyecto, Budapest, Singapur, Madrid, Bruselas, Ginebra/La Haya, PLT, Board of Peace, ARTI en español, anexos del ARTI, ARTI en inglés y protocolo de enmienda). Los escaneados sin capa de texto (por ejemplo CD 23/26, Decreto 1442/2026) no permiten búsqueda; el OCR es opcional (`ocrmypdf --skip-text --output-type pdf --optimize 1 -l spa`, solo para menos de ~200 páginas).
+Los 25 documentos están cargados. El archivo de 2.086 páginas del PE 367/26 se dividió por instrumento (nota/mensaje/proyecto, Budapest, Singapur, Madrid, Bruselas, Ginebra/La Haya, PLT, Board of Peace, ARTI en español, anexos del ARTI, ARTI en inglés y protocolo de enmienda). Los escaneados sin capa de texto (por ejemplo CD 23/26, Decreto 1442/2026) no permiten búsqueda; el OCR es opcional (`ocrmypdf --skip-text --output-type pdf --optimize 1 -l spa`, solo para menos de ~200 páginas).
 
 ## Pendientes / por verificar
 
-- Asuntos 12 y 13 (Decreto 1442/2026): recorrido, comisiones y estado por verificar (la numeración “S” sugiere origen en el Senado).
-- Giro a comisiones del asunto 9 (PE 367/26).
+- Asuntos 12 y 13 (Decreto 1442/2026): giro a comisiones en Diputados por verificar.
 - OCR de escaneados chicos (opcional).

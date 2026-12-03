@@ -481,5 +481,47 @@
     "fecha_documento": "26-11-2026",
     "tiene_capa_de_texto": false,
     "etiqueta": "Texto de la media sanción"
+  },
+  {
+    "id": "texto-media-sancion-riir",
+    "asunto": 13,
+    "tipo": "texto_media_sancion",
+    "titulo": "Texto de la media sanción · RIIR",
+    "etiqueta": "Texto de la media sanción",
+    "archivo": "pdf/texto-media-sancion-riir.pdf",
+    "paginas": 13,
+    "bytes": 16556240,
+    "sha256": "1bfa230a9e1f3f8bbe451c5275c7406a40b72f518eaff3d0e154d888cc654893",
+    "origen": {
+      "archivo": "fuentes/media-riir.pdf",
+      "rango": null,
+      "sha256": "1bfa230a9e1f3f8bbe451c5275c7406a40b72f518eaff3d0e154d888cc654893"
+    },
+    "copia": "identica",
+    "fuente_nombre": "Honorable Senado de la Nación",
+    "fuente_url": null,
+    "fecha_documento": "29-10-2026",
+    "tiene_capa_de_texto": false
+  },
+  {
+    "id": "texto-media-sancion-carbono",
+    "asunto": 12,
+    "tipo": "texto_media_sancion",
+    "titulo": "Texto de la media sanción · Mercado de Carbono",
+    "etiqueta": "Texto de la media sanción",
+    "archivo": "pdf/texto-media-sancion-carbono.pdf",
+    "paginas": 18,
+    "bytes": 21788716,
+    "sha256": "acc1e8d636051ac5b28fdb551440e133411a9fd46087b7c837938a475139d680",
+    "origen": {
+      "archivo": "fuentes/media-carbono.pdf",
+      "rango": null,
+      "sha256": "acc1e8d636051ac5b28fdb551440e133411a9fd46087b7c837938a475139d680"
+    },
+    "copia": "identica",
+    "fuente_nombre": "Honorable Senado de la Nación",
+    "fuente_url": null,
+    "fecha_documento": "29-10-2026",
+    "tiene_capa_de_texto": false
   }
 ]

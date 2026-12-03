@@ -429,7 +429,7 @@
     "hitos": [
       {
         "rotulo": "Senado",
-        "texto": "Ingresó el 01-12-2026 como PE 367/26 (MEN-2026-319-APN-PTE). Giro a comisiones: por verificar"
+        "texto": "Ingresó el 01-12-2026 como PE 367/26 (MEN-2026-319-APN-PTE) · giro único a Relaciones Exteriores y Culto"
       },
       {
         "rotulo": "Contenido",
@@ -458,7 +458,13 @@
     "decreto": "1433",
     "verificado": true,
     "actualizado": "03-12-2026",
-    "notas": "Archivo original de 2.086 páginas, dividido por instrumento."
+    "notas": "Archivo original de 2.086 páginas, dividido por instrumento.",
+    "fichas": [
+      {
+        "texto": "Ficha del expediente",
+        "url": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/367.26/PE/PL"
+      }
+    ]
   },
   {
     "n": 10,
@@ -504,8 +510,12 @@
     "mensaje": "Msje. PEN 320/26 (Decreto 1442/2026)",
     "expedientes": [
       {
+        "numero": "S-718, 808 y 865/26",
+        "camara": "Senado"
+      },
+      {
         "numero": "CD 0084/2026",
-        "camara": "por verificar"
+        "camara": "Senado (CD)"
       },
       {
         "numero": "0063-S-2026",
@@ -513,20 +523,36 @@
       }
     ],
     "ubicacion": "diputados",
-    "camara_actual": "Diputados",
-    "estado": "En Diputados · por verificar",
-    "recorrido": null,
-    "pasos": null,
-    "etapa": null,
+    "camara_actual": "Diputados (revisora)",
+    "estado": "Con media sanción · en Diputados",
+    "recorrido": "sen",
+    "pasos": [
+      "Comisiones",
+      "Orden del día",
+      "Media sanción (Senado)",
+      "Enviado a Diputados",
+      "Sanción"
+    ],
+    "etapa": 3,
     "od_actual": null,
-    "hitos": [],
+    "hitos": [
+      {
+        "rotulo": "Senado",
+        "texto": "OD 366/26 · sancionado por el Senado (comunicación a Diputados del 29-10-2026) · expedientes S-718, 808 y 865/26"
+      },
+      {
+        "rotulo": "Diputados",
+        "texto": "Ingresó como 0063-S-2026 · giro a comisiones: por verificar"
+      }
+    ],
     "documentos": [
-      "decreto-1442-pe-368-26"
+      "decreto-1442-pe-368-26",
+      "texto-media-sancion-carbono"
     ],
     "decreto": "1442",
-    "verificado": false,
+    "verificado": true,
     "actualizado": "03-12-2026",
-    "notas": "Por verificar: la numeración “S” indicaría origen en el Senado; falta confirmar recorrido, comisiones y estado."
+    "notas": "Ampliación del temario por Decreto 1442/2026. Giro en Diputados por verificar."
   },
   {
     "n": 13,
@@ -534,8 +560,12 @@
     "mensaje": "Msje. PEN 320/26 (Decreto 1442/2026)",
     "expedientes": [
       {
+        "numero": "S-702/26",
+        "camara": "Senado"
+      },
+      {
         "numero": "CD 0083/2026",
-        "camara": "por verificar"
+        "camara": "Senado (CD)"
       },
       {
         "numero": "0062-S-2026",
@@ -543,19 +573,35 @@
       }
     ],
     "ubicacion": "diputados",
-    "camara_actual": "Diputados",
-    "estado": "En Diputados · por verificar",
-    "recorrido": null,
-    "pasos": null,
-    "etapa": null,
+    "camara_actual": "Diputados (revisora)",
+    "estado": "Con media sanción · en Diputados",
+    "recorrido": "sen",
+    "pasos": [
+      "Comisiones",
+      "Orden del día",
+      "Media sanción (Senado)",
+      "Enviado a Diputados",
+      "Sanción"
+    ],
+    "etapa": 3,
     "od_actual": null,
-    "hitos": [],
+    "hitos": [
+      {
+        "rotulo": "Senado",
+        "texto": "OD 413/26 · sancionado por el Senado (comunicación a Diputados del 29-10-2026) · expedientes S-702/26"
+      },
+      {
+        "rotulo": "Diputados",
+        "texto": "Ingresó como 0062-S-2026 · giro a comisiones: por verificar"
+      }
+    ],
     "documentos": [
-      "decreto-1442-pe-368-26"
+      "decreto-1442-pe-368-26",
+      "texto-media-sancion-riir"
     ],
     "decreto": "1442",
-    "verificado": false,
+    "verificado": true,
     "actualizado": "03-12-2026",
-    "notas": "Por verificar: la numeración “S” indicaría origen en el Senado; falta confirmar recorrido, comisiones y estado."
+    "notas": "Ampliación del temario por Decreto 1442/2026. Giro en Diputados por verificar."
   }
 ]
