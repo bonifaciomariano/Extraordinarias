@@ -89,12 +89,12 @@ function kpisHtml() {
   const media = temario.filter((a) => /media sanción/i.test(a.estado));
   const rev = media.filter((a) => a.recorrido === 'rev').length;
   const sen = media.filter((a) => a.recorrido === 'sen').length;
-  const od = temario.filter((a) => a.od_actual);
+  const od = temario.filter((a) => a.od_actual || a.dictamen_actual);
   const sin = temario.filter((a) => a.ubicacion === 'sin_ingresar').length;
   const k = [
     [total, 'Asuntos en el temario', `Decretos 1433/2026 y 1442/2026`],
-    [media.length, 'Con media sanción', `${rev} en revisión en el Senado y ${sen} sancionados por el Senado`],
-    [od.length, 'Con Orden del Día en su cámara actual', od.map((a) => `asunto ${a.n}`).join(', ')],
+    [media.length, 'Con media sanción', `${rev} en revisión en el Senado y ${sen} en revisión en Diputados`],
+    [od.length, 'Con dictamen u Orden del Día', od.map((a) => a.palabra_clave || a.titulo).join('; ')],
     [sin, 'Sin ingresar', 'A enviar por el Poder Ejecutivo Nacional'],
   ];
   return k.map((x) => `<div class="kpi"><div class="n">${x[0]}</div><div class="l">${x[1]}</div><div class="d">${esc(x[2])}</div></div>`).join('');

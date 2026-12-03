@@ -38,7 +38,8 @@
     "decreto": "1433",
     "verificado": true,
     "actualizado": "03-12-2026",
-    "notas": ""
+    "notas": "",
+    "palabra_clave": "Soberanía Nacional"
   },
   {
     "n": 2,
@@ -185,7 +186,8 @@
         5958,
         5959
       ]
-    }
+    },
+    "palabra_clave": "Súper RIGI"
   },
   {
     "n": 4,
@@ -259,7 +261,9 @@
         2903,
         2904
       ]
-    }
+    },
+    "palabra_clave": "Reforma Electoral",
+    "dictamen_actual": true
   },
   {
     "n": 5,
@@ -325,7 +329,9 @@
       "abstenciones": 0,
       "ausentes": 6,
       "fuente": "https://www.senado.gob.ar/votaciones/detalleActa/2883"
-    }
+    },
+    "palabra_clave": "Cabotaje",
+    "dictamen_actual": true
   },
   {
     "n": 6,
@@ -397,7 +403,9 @@
         2828
       ],
       "nota": "La cifra corresponde a la votación en general; las votaciones en particular figuran en actas correlativas."
-    }
+    },
+    "palabra_clave": "Biocombustibles",
+    "dictamen_actual": true
   },
   {
     "n": 7,
@@ -525,7 +533,8 @@
       "abstenciones": 9,
       "ausentes": 13,
       "fuente": "https://votaciones.hcdn.gob.ar/votacion/5919"
-    }
+    },
+    "palabra_clave": "Hojarasca"
   },
   {
     "n": 9,
