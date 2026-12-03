@@ -101,6 +101,13 @@ input[type=search]{min-width:230px}
 
 .hitos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .hitos li{font-size:12px;background:var(--fondo);border-radius:6px;padding:7px 10px}
+.votacion{background:var(--fondo);border-radius:6px;padding:8px 10px;font-size:12px}
+.vot-tit{margin-bottom:6px}.vot-res{font-weight:600;color:#1a7f4b}
+.vot-part{margin-top:6px;font-size:11px}.vot-part summary{cursor:pointer;color:var(--azul-medio)}.vot-part a{margin-right:8px}
+.vot-nums{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.vot-nums div{background:#fff;border:1px solid #d5deea;border-radius:6px;padding:4px 10px;font-size:11px;text-align:center}
+.vot-nums b{display:block;font-size:16px}
+.vot-nums .si b{color:#1a7f4b}.vot-nums .no b{color:#b3261e}
 .hitos b{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--azul-medio);margin-bottom:1px}
 .obs{font-size:12px;background:var(--fondo);border-radius:6px;padding:8px 10px}
 .obs.ambar{background:var(--ambar-bg);color:var(--ambar)}

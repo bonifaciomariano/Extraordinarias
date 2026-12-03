@@ -30,6 +30,15 @@ function stepper(a) {
   }).join('')}</div>`;
 }
 const hitos = (a) => (a.hitos?.length ? `<ul class="hitos">${a.hitos.map((h) => `<li><b>${esc(h.rotulo)}</b>${esc(h.texto)}</li>`).join('')}</ul>` : '');
+const votoSenado = (a) => {
+  const v = a.votacion_senado;
+  if (!v) return '';
+  const c = (n, l, k) => `<div class="${k}"><b>${n}</b>${l}</div>`;
+  return `<div class="votacion"><div class="vot-tit"><b>Votación en el Senado</b> · ${esc(v.tipo)} · ${esc(v.fecha)} · mayoría ${esc(v.mayoria.toLowerCase())} · <span class="vot-res">${esc(v.resultado)}</span></div>
+    <div class="vot-nums">${c(v.afirmativos, 'afirmativos', 'si')}${c(v.negativos, 'negativos', 'no')}${c(v.abstenciones, 'abstenciones', 'ab')}${c(v.ausentes, 'ausentes', 'au')}</div>
+    <span class="nota">${v.nota ? esc(v.nota) + ' ' : ''}<a href="${esc(v.fuente)}" target="_blank" rel="noopener">Acta oficial (Senado) ↗</a></span>
+    ${v.particular?.length ? `<details class="vot-part"><summary>Votaciones en particular (${v.particular.length} actas)</summary>${v.particular.map((i) => `<a href="${esc(v.fuente.replace(/\d+$/, i))}" target="_blank" rel="noopener">${i}</a>`).join(' ')}</details>` : ''}</div>`;
+};
 const rutaDoc = (a, d) => `#/asunto/${a.n}/doc/${d.id}`;
 
 function botonDoc(a, d) {
@@ -61,7 +70,7 @@ function tarjeta(a, detalle = false) {
       ${a.expedientes.map((e) => `<span class="tag exp">${esc(e.numero)} (${esc(e.camara)})</span>`).join('')}
       ${!a.expedientes.length ? '<span class="tag exp">Sin expediente</span>' : ''}
       ${a.decreto === '1442' ? '<span class="tag exp">Decreto 1442/2026</span>' : ''}</div>
-    ${stepper(a)}${hitos(a)}
+    ${stepper(a)}${hitos(a)}${votoSenado(a)}
     ${a.notas ? `<div class="obs ${a.verificado ? '' : 'ambar'}">${esc(a.notas)}</div>` : ''}
     ${a.ubicacion === 'pliegos' ? pliegosBox() : ''}
     <div class="card-foot">${pill(a)}${a.ubicacion === 'pliegos' ? `<a class="link-btn" href="${esc(urlPliegos())}" target="_blank" rel="noopener">Abrir pliegos en HSN ↗</a>` : botonesDocs(a)}</div>

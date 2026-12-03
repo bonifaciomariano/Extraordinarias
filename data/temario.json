@@ -191,7 +191,32 @@
     "decreto": "1433",
     "verificado": true,
     "actualizado": "03-12-2026",
-    "notas": ""
+    "notas": "",
+    "votacion_senado": {
+      "fecha": "26-11-2026",
+      "tipo": "En general",
+      "mayoria": "Absoluta",
+      "resultado": "Afirmativo",
+      "afirmativos": 43,
+      "negativos": 29,
+      "abstenciones": 0,
+      "ausentes": 0,
+      "fuente": "https://www.senado.gob.ar/votaciones/detalleActa/2892",
+      "particular": [
+        2893,
+        2894,
+        2895,
+        2896,
+        2897,
+        2898,
+        2899,
+        2900,
+        2901,
+        2902,
+        2903,
+        2904
+      ]
+    }
   },
   {
     "n": 5,
@@ -246,7 +271,18 @@
     "decreto": "1433",
     "verificado": true,
     "actualizado": "03-12-2026",
-    "notas": ""
+    "notas": "",
+    "votacion_senado": {
+      "fecha": "19-11-2026",
+      "tipo": "En general y en particular",
+      "mayoria": "Simple",
+      "resultado": "Afirmativo",
+      "afirmativos": 42,
+      "negativos": 24,
+      "abstenciones": 0,
+      "ausentes": 6,
+      "fuente": "https://www.senado.gob.ar/votaciones/detalleActa/2883"
+    }
   },
   {
     "n": 6,
@@ -295,7 +331,30 @@
     "decreto": "1433",
     "verificado": true,
     "actualizado": "03-12-2026",
-    "notas": ""
+    "notas": "",
+    "votacion_senado": {
+      "fecha": "17-09-2026",
+      "tipo": "En general",
+      "mayoria": "Simple",
+      "resultado": "Afirmativo",
+      "afirmativos": 41,
+      "negativos": 25,
+      "abstenciones": 0,
+      "ausentes": 6,
+      "fuente": "https://www.senado.gob.ar/votaciones/detalleActa/2819",
+      "particular": [
+        2820,
+        2821,
+        2822,
+        2823,
+        2824,
+        2825,
+        2826,
+        2827,
+        2828
+      ],
+      "nota": "La cifra corresponde a la votación en general; las votaciones en particular figuran en actas correlativas."
+    }
   },
   {
     "n": 7,
@@ -346,7 +405,18 @@
     "decreto": "1433",
     "verificado": true,
     "actualizado": "03-12-2026",
-    "notas": ""
+    "notas": "",
+    "votacion_senado": {
+      "fecha": "26-11-2026",
+      "tipo": "En general y en particular",
+      "mayoria": "Simple",
+      "resultado": "Afirmativo",
+      "afirmativos": 71,
+      "negativos": 0,
+      "abstenciones": 0,
+      "ausentes": 1,
+      "fuente": "https://www.senado.gob.ar/votaciones/detalleActa/2906"
+    }
   },
   {
     "n": 8,
@@ -552,7 +622,24 @@
     "decreto": "1442",
     "verificado": true,
     "actualizado": "03-12-2026",
-    "notas": "Ampliación del temario por Decreto 1442/2026. Giro en Diputados por verificar."
+    "notas": "Ampliación del temario por Decreto 1442/2026. Giro en Diputados por verificar.",
+    "votacion_senado": {
+      "fecha": "29-10-2026",
+      "tipo": "En general",
+      "mayoria": "Simple",
+      "resultado": "Afirmativo",
+      "afirmativos": 60,
+      "negativos": 2,
+      "abstenciones": 0,
+      "ausentes": 10,
+      "fuente": "https://www.senado.gob.ar/votaciones/detalleActa/2863",
+      "particular": [
+        2864,
+        2865,
+        2866
+      ],
+      "nota": "La cifra corresponde a la votación en general; las votaciones en particular figuran en actas correlativas."
+    }
   },
   {
     "n": 13,
@@ -602,6 +689,34 @@
     "decreto": "1442",
     "verificado": true,
     "actualizado": "03-12-2026",
-    "notas": "Ampliación del temario por Decreto 1442/2026. Giro en Diputados por verificar."
+    "notas": "Ampliación del temario por Decreto 1442/2026. Giro en Diputados por verificar.",
+    "votacion_senado": {
+      "fecha": "29-10-2026",
+      "tipo": "En general",
+      "mayoria": "Simple",
+      "resultado": "Afirmativo",
+      "afirmativos": 60,
+      "negativos": 2,
+      "abstenciones": 0,
+      "ausentes": 10,
+      "fuente": "https://www.senado.gob.ar/votaciones/detalleActa/2848",
+      "particular": [
+        2849,
+        2850,
+        2851,
+        2852,
+        2853,
+        2854,
+        2855,
+        2856,
+        2857,
+        2858,
+        2859,
+        2860,
+        2861,
+        2862
+      ],
+      "nota": "La cifra corresponde a la votación en general; las votaciones en particular figuran en actas correlativas."
+    }
   }
 ]
