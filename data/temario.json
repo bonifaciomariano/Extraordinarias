@@ -1,0 +1,561 @@
+[
+  {
+    "n": 1,
+    "titulo": "Proyecto de Ley de Defensa de la Soberanía Nacional",
+    "mensaje": "Msje. PEN 275/26",
+    "expedientes": [
+      {
+        "numero": "0010-PE-2026",
+        "camara": "Diputados"
+      }
+    ],
+    "ubicacion": "diputados",
+    "camara_actual": "Diputados (origen)",
+    "estado": "En Diputados · con OD",
+    "recorrido": "dip",
+    "pasos": [
+      "Ingreso",
+      "Comisiones",
+      "Orden del día",
+      "Media sanción (Diputados)",
+      "Senado"
+    ],
+    "etapa": 2,
+    "od_actual": "OD 514/26 (Diputados)",
+    "hitos": [
+      {
+        "rotulo": "Diputados",
+        "texto": "OD 514/26 · Defensa Nacional, Legislación Penal y Relaciones Exteriores y Culto"
+      },
+      {
+        "rotulo": "Dictamen",
+        "texto": "Mayoría con modificaciones (5 disidencias) y 4 dictámenes de minoría"
+      }
+    ],
+    "documentos": [
+      "od-514-26-hcdn"
+    ],
+    "decreto": "1433",
+    "verificado": true,
+    "actualizado": "03-12-2026",
+    "notas": ""
+  },
+  {
+    "n": 2,
+    "titulo": "Proyecto de Ley de Presupuesto General de la Administración Nacional para el Ejercicio 2027",
+    "mensaje": "Msje. JGM 43/26",
+    "expedientes": [
+      {
+        "numero": "0013-JGM-2026",
+        "camara": "Diputados"
+      },
+      {
+        "numero": "CD 23/26",
+        "camara": "Senado"
+      }
+    ],
+    "ubicacion": "senado",
+    "camara_actual": "Senado (en revisión)",
+    "estado": "Con media sanción · en el Senado",
+    "recorrido": "rev",
+    "pasos": [
+      "Media sanción (Diputados)",
+      "Ingreso al Senado",
+      "Comisiones",
+      "Orden del día",
+      "Sanción"
+    ],
+    "etapa": 1,
+    "od_actual": null,
+    "hitos": [
+      {
+        "rotulo": "Diputados",
+        "texto": "OD 661/26 · Presupuesto y Hacienda · aprobado con modificaciones el 26 y 27-11-2026"
+      },
+      {
+        "rotulo": "Dictamen",
+        "texto": "Mayoría con modificaciones (5 disidencias) y 2 de minoría"
+      },
+      {
+        "rotulo": "Senado",
+        "texto": "Ingresó el 27-11-2026 · giro a Presupuesto y Hacienda"
+      }
+    ],
+    "documentos": [
+      "cd-23-26-texto-media-sancion"
+    ],
+    "decreto": "1433",
+    "verificado": true,
+    "actualizado": "03-12-2026",
+    "notas": ""
+  },
+  {
+    "n": 3,
+    "titulo": "Proyecto de Ley de Régimen de Incentivo para Grandes Inversiones en Nuevas Industrias (“Súper RIGI”)",
+    "mensaje": "Msje. PEN 181/26",
+    "expedientes": [
+      {
+        "numero": "0005-PE-2026",
+        "camara": "Diputados"
+      },
+      {
+        "numero": "0006-CD-2026",
+        "camara": "Senado"
+      }
+    ],
+    "ubicacion": "senado",
+    "camara_actual": "Senado (en revisión)",
+    "estado": "Con media sanción · con OD",
+    "recorrido": "rev",
+    "pasos": [
+      "Media sanción (Diputados)",
+      "Ingreso al Senado",
+      "Comisiones",
+      "Orden del día",
+      "Sanción"
+    ],
+    "etapa": 3,
+    "od_actual": "OD 530/26 (Senado)",
+    "hitos": [
+      {
+        "rotulo": "Diputados",
+        "texto": "OD 149/26 · Presupuesto y Hacienda, Industria y Ciencia, Tecnología e Innovación Productiva · aprobado con modificaciones el 24-06-2026"
+      },
+      {
+        "rotulo": "Dictamen",
+        "texto": "Mayoría con modificaciones y 1 disidencia; 2 de minoría que aconsejan el rechazo"
+      },
+      {
+        "rotulo": "Senado",
+        "texto": "Ingresó el 26-06-2026 (DAE 52/2026) · Presupuesto y Hacienda, Economía Nacional e Inversión y Legislación General · OD 530/26"
+      }
+    ],
+    "documentos": [
+      "od-530-26-hsn"
+    ],
+    "fichas": [
+      {
+        "texto": "Ficha del expediente",
+        "url": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/6.26/CD/PL"
+      }
+    ],
+    "decreto": "1433",
+    "verificado": true,
+    "actualizado": "03-12-2026",
+    "notas": ""
+  },
+  {
+    "n": 4,
+    "titulo": "Proyecto de Ley de Reforma Electoral Integral",
+    "mensaje": "Msje. PEN 110/26",
+    "expedientes": [
+      {
+        "numero": "0102-PE-2026",
+        "camara": "Senado"
+      },
+      {
+        "numero": "0083-S-2026",
+        "camara": "Diputados"
+      }
+    ],
+    "ubicacion": "diputados",
+    "camara_actual": "Diputados (revisora)",
+    "estado": "Con media sanción · en Diputados",
+    "recorrido": "sen",
+    "pasos": [
+      "Comisiones",
+      "Orden del día",
+      "Media sanción (Senado)",
+      "Enviado a Diputados",
+      "Sanción"
+    ],
+    "etapa": 3,
+    "od_actual": null,
+    "hitos": [
+      {
+        "rotulo": "Senado",
+        "texto": "OD 434/26 · Asuntos Constitucionales · aprobado con modificaciones el 26 y 27-11-2026"
+      },
+      {
+        "rotulo": "Dictamen",
+        "texto": "Mayoría con modificaciones; 2 disidencias totales y 1 parcial"
+      },
+      {
+        "rotulo": "Diputados",
+        "texto": "En proceso de carga, todavía sin ficha en Diputados"
+      }
+    ],
+    "documentos": [
+      "texto-media-sancion-reforma-electoral"
+    ],
+    "decreto": "1433",
+    "verificado": true,
+    "actualizado": "03-12-2026",
+    "notas": ""
+  },
+  {
+    "n": 5,
+    "titulo": "Proyecto de Ley de Régimen de Cabotaje, Marina Mercante y Admisión Temporaria",
+    "mensaje": "",
+    "expedientes": [
+      {
+        "numero": "1844-S-2026",
+        "camara": "Senado"
+      },
+      {
+        "numero": "0072-S-2026",
+        "camara": "Diputados"
+      }
+    ],
+    "ubicacion": "diputados",
+    "camara_actual": "Diputados (revisora)",
+    "estado": "Con media sanción · en Diputados",
+    "recorrido": "sen",
+    "pasos": [
+      "Comisiones",
+      "Orden del día",
+      "Media sanción (Senado)",
+      "Enviado a Diputados",
+      "Sanción"
+    ],
+    "etapa": 3,
+    "od_actual": null,
+    "hitos": [
+      {
+        "rotulo": "Senado",
+        "texto": "OD 425/26 · Infraestructura, Vivienda y Transporte y Presupuesto y Hacienda · aprobado con modificaciones el 19 y 20-11-2026"
+      },
+      {
+        "rotulo": "Dictamen",
+        "texto": "Mayoría aconseja su aprobación; 1 de minoría con modificaciones"
+      },
+      {
+        "rotulo": "Diputados",
+        "texto": "Giro: Intereses Marítimos, Fluviales, Pesqueros y Portuarios, Transportes y Presupuesto y Hacienda"
+      }
+    ],
+    "documentos": [
+      "texto-media-sancion-cabotaje"
+    ],
+    "fichas": [
+      {
+        "texto": "Buscador de Diputados",
+        "url": "https://www.hcdn.gob.ar/proyectos/buscador/?proyecto=pap-295596"
+      }
+    ],
+    "decreto": "1433",
+    "verificado": true,
+    "actualizado": "03-12-2026",
+    "notas": ""
+  },
+  {
+    "n": 6,
+    "titulo": "Proyecto de Ley que establece un marco regulatorio para la elaboración, almacenaje, comercialización, mezcla y autoconsumo de biocombustibles",
+    "mensaje": "",
+    "expedientes": [
+      {
+        "numero": "1271-S-2025",
+        "camara": "Senado"
+      },
+      {
+        "numero": "0058-S-2026",
+        "camara": "Diputados"
+      }
+    ],
+    "ubicacion": "diputados",
+    "camara_actual": "Diputados (revisora)",
+    "estado": "Con media sanción · en Diputados",
+    "recorrido": "sen",
+    "pasos": [
+      "Comisiones",
+      "Orden del día",
+      "Media sanción (Senado)",
+      "Enviado a Diputados",
+      "Sanción"
+    ],
+    "etapa": 3,
+    "od_actual": null,
+    "hitos": [
+      {
+        "rotulo": "Senado",
+        "texto": "OD 362/26 · Minería, Energía y Combustibles · aprobado con modificaciones el 17-09-2026"
+      },
+      {
+        "rotulo": "Dictamen",
+        "texto": "Mayoría con modificaciones (3 disidencias parciales y 1 total); 1 de minoría"
+      },
+      {
+        "rotulo": "Diputados",
+        "texto": "Giro: Energía y Combustibles, Presupuesto y Hacienda y Agricultura y Ganadería"
+      }
+    ],
+    "documentos": [
+      "texto-media-sancion-biocombustibles"
+    ],
+    "decreto": "1433",
+    "verificado": true,
+    "actualizado": "03-12-2026",
+    "notas": ""
+  },
+  {
+    "n": 7,
+    "titulo": "Proyecto de Ley de Combate Contra el Juego Ilegal",
+    "mensaje": "",
+    "expedientes": [
+      {
+        "numero": "2044-S-2026",
+        "camara": "Senado"
+      }
+    ],
+    "ubicacion": "diputados",
+    "camara_actual": "Diputados (revisora)",
+    "estado": "Con media sanción · comunicación pendiente",
+    "recorrido": "sen",
+    "pasos": [
+      "Comisiones",
+      "Orden del día",
+      "Media sanción (Senado)",
+      "Enviado a Diputados",
+      "Sanción"
+    ],
+    "etapa": 2,
+    "od_actual": null,
+    "hitos": [
+      {
+        "rotulo": "Senado",
+        "texto": "Aprobado con modificaciones el 26-11-2026, sobre tablas · giro original a Salud, Legislación General y Justicia y Asuntos Penales"
+      },
+      {
+        "rotulo": "Autoría",
+        "texto": "Patricia Bullrich (La Libertad Avanza)"
+      },
+      {
+        "rotulo": "Diputados",
+        "texto": "Comunicación pendiente"
+      }
+    ],
+    "documentos": [
+      "texto-media-sancion-juego-ilegal"
+    ],
+    "fichas": [
+      {
+        "texto": "Ficha del expediente",
+        "url": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/2044.26/S/PL"
+      }
+    ],
+    "decreto": "1433",
+    "verificado": true,
+    "actualizado": "03-12-2026",
+    "notas": ""
+  },
+  {
+    "n": 8,
+    "titulo": "Proyecto de Ley de Hojarasca",
+    "mensaje": "Msje. PEN 21/26",
+    "expedientes": [
+      {
+        "numero": "0001-PE-2026",
+        "camara": "Diputados"
+      },
+      {
+        "numero": "0001-CD-2026",
+        "camara": "Senado"
+      }
+    ],
+    "ubicacion": "senado",
+    "camara_actual": "Senado (en revisión)",
+    "estado": "Con media sanción · con OD",
+    "recorrido": "rev",
+    "pasos": [
+      "Media sanción (Diputados)",
+      "Ingreso al Senado",
+      "Comisiones",
+      "Orden del día",
+      "Sanción"
+    ],
+    "etapa": 3,
+    "od_actual": "OD 135/26 (Senado)",
+    "hitos": [
+      {
+        "rotulo": "Diputados",
+        "texto": "OD 25/26 · aprobado con modificaciones el 20-05-2026, sobre tablas"
+      },
+      {
+        "rotulo": "Senado",
+        "texto": "Ingresó el 21-05-2026 (DAE 38/2026) · Asuntos Constitucionales y Legislación General · OD 135/26"
+      },
+      {
+        "rotulo": "Dictamen",
+        "texto": "Mayoría con 1 disidencia total y 2 parciales; 1 anexo de minoría con modificaciones"
+      }
+    ],
+    "documentos": [
+      "od-135-26-hsn"
+    ],
+    "fichas": [
+      {
+        "texto": "Ficha del expediente",
+        "url": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/1.26/CD/PL"
+      }
+    ],
+    "decreto": "1433",
+    "verificado": true,
+    "actualizado": "03-12-2026",
+    "notas": ""
+  },
+  {
+    "n": 9,
+    "titulo": "Proyecto de Ley de Fortalecimiento de la Alianza Estratégica República Argentina-Estados Unidos",
+    "mensaje": "Msje. PEN 319/26",
+    "expedientes": [
+      {
+        "numero": "PE 367/26",
+        "camara": "Senado"
+      }
+    ],
+    "ubicacion": "senado",
+    "camara_actual": "Senado (cámara de origen)",
+    "estado": "Ingresó al Senado el 01-12-2026",
+    "recorrido": "sen",
+    "pasos": [
+      "Comisiones",
+      "Orden del día",
+      "Media sanción (Senado)",
+      "Enviado a Diputados",
+      "Sanción"
+    ],
+    "etapa": 0,
+    "od_actual": null,
+    "hitos": [
+      {
+        "rotulo": "Senado",
+        "texto": "Ingresó el 01-12-2026 como PE 367/26 (MEN-2026-319-APN-PTE). Giro a comisiones: por verificar"
+      },
+      {
+        "rotulo": "Contenido",
+        "texto": "Aprueba 8 instrumentos: Tratado de Budapest (1977, enmendado en 1980); Tratado de Singapur sobre el Derecho de Marcas (2006); Protocolo concerniente al Arreglo de Madrid (1989, modificado en 2006 y 2007); Convenio de Bruselas sobre señales portadoras de programas transmitidas por satélite (1974); Acta de Ginebra del Arreglo de La Haya (1999); Tratado sobre el Derecho de Patentes (Ginebra, 2000); Carta Constitutiva del Board of Peace (Davos, 22-01-2026); Acuerdo bilateral sobre comercio e inversiones recíprocos entre Estados Unidos y la Argentina (ARTI, Washington D.C., 05-02-2026), con su Protocolo de enmienda."
+      },
+      {
+        "rotulo": "Además",
+        "texto": "Aprueba el proceso de restitución internacional y visitas internacionales o contacto transfronterizo de niñas, niños y adolescentes, y modifica la Ley Argentina Digital (27.078, según la nota)."
+      }
+    ],
+    "documentos": [
+      "pe-367-26-nota-mensaje-proyecto",
+      "pe-367-26-budapest",
+      "pe-367-26-singapur",
+      "pe-367-26-madrid",
+      "pe-367-26-bruselas",
+      "pe-367-26-ginebra-la-haya",
+      "pe-367-26-plt",
+      "pe-367-26-board-of-peace",
+      "pe-367-26-arti-es",
+      "pe-367-26-arti-anexos",
+      "pe-367-26-arti-en",
+      "pe-367-26-arti-protocolo"
+    ],
+    "grupo_documentos": "Documentos del expediente PE 367/26",
+    "decreto": "1433",
+    "verificado": true,
+    "actualizado": "03-12-2026",
+    "notas": "Archivo original de 2.086 páginas, dividido por instrumento."
+  },
+  {
+    "n": 10,
+    "titulo": "Proyecto de Ley de Competitividad Financiera",
+    "mensaje": "A ser enviado",
+    "expedientes": [],
+    "ubicacion": "sin_ingresar",
+    "camara_actual": "Sin ingresar",
+    "estado": "Sin ingresar",
+    "recorrido": null,
+    "pasos": null,
+    "etapa": null,
+    "od_actual": null,
+    "hitos": [],
+    "documentos": [],
+    "decreto": "1433",
+    "verificado": true,
+    "actualizado": "03-12-2026",
+    "notas": "Pendiente de remisión por el Poder Ejecutivo Nacional."
+  },
+  {
+    "n": 11,
+    "titulo": "Consideración de Pliegos que requieran Acuerdos para designaciones y promociones del H. Senado de la Nación, enviados y a ser enviados por el Poder Ejecutivo Nacional",
+    "mensaje": "Varios",
+    "expedientes": [],
+    "ubicacion": "pliegos",
+    "camara_actual": "Senado",
+    "estado": "Ver pliegos",
+    "recorrido": null,
+    "pasos": null,
+    "etapa": null,
+    "od_actual": null,
+    "hitos": [],
+    "documentos": [],
+    "decreto": "1433",
+    "verificado": true,
+    "actualizado": "03-12-2026",
+    "notas": "Lista abierta que tramita en la Comisión de Acuerdos: pueden sumarse pliegos durante el período."
+  },
+  {
+    "n": 12,
+    "titulo": "Proyecto de Ley de Marco Regulatorio del Mercado de Carbono",
+    "mensaje": "Msje. PEN 320/26 (Decreto 1442/2026)",
+    "expedientes": [
+      {
+        "numero": "CD 0084/2026",
+        "camara": "por verificar"
+      },
+      {
+        "numero": "0063-S-2026",
+        "camara": "Diputados"
+      }
+    ],
+    "ubicacion": "diputados",
+    "camara_actual": "Diputados",
+    "estado": "En Diputados · por verificar",
+    "recorrido": null,
+    "pasos": null,
+    "etapa": null,
+    "od_actual": null,
+    "hitos": [],
+    "documentos": [
+      "decreto-1442-pe-368-26"
+    ],
+    "decreto": "1442",
+    "verificado": false,
+    "actualizado": "03-12-2026",
+    "notas": "Por verificar: la numeración “S” indicaría origen en el Senado; falta confirmar recorrido, comisiones y estado."
+  },
+  {
+    "n": 13,
+    "titulo": "Proyecto de Ley que crea el Régimen de Incentivo para Inversiones Relevantes (RIIR)",
+    "mensaje": "Msje. PEN 320/26 (Decreto 1442/2026)",
+    "expedientes": [
+      {
+        "numero": "CD 0083/2026",
+        "camara": "por verificar"
+      },
+      {
+        "numero": "0062-S-2026",
+        "camara": "Diputados"
+      }
+    ],
+    "ubicacion": "diputados",
+    "camara_actual": "Diputados",
+    "estado": "En Diputados · por verificar",
+    "recorrido": null,
+    "pasos": null,
+    "etapa": null,
+    "od_actual": null,
+    "hitos": [],
+    "documentos": [
+      "decreto-1442-pe-368-26"
+    ],
+    "decreto": "1442",
+    "verificado": false,
+    "actualizado": "03-12-2026",
+    "notas": "Por verificar: la numeración “S” indicaría origen en el Senado; falta confirmar recorrido, comisiones y estado."
+  }
+]
