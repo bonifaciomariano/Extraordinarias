@@ -9,7 +9,9 @@ Solo usa la biblioteca estándar. Hace lo mismo que el sitio original, sin traer
   3. Superpone lo segundo sobre lo primero. Solo adelanta etapas, nunca las retrasa:
      dado cuenta, orden del día, sanción o rechazo, y agrega los pliegos nuevos que el Senado
      ya recibió y la planilla todavía no tiene.
-  4. Escribe data/pliegos_data.json solo si hubo cambios. Si una descarga falla o viene vacía,
+  4. Completa la fecha de la audiencia pública ya realizada con la agenda de reuniones de la Comisión
+     de Acuerdos (data/agenda.json del repo de HSN). Solo completa lo vacío: nunca pisa la planilla.
+  5. Escribe data/pliegos_data.json solo si hubo cambios. Si una descarga falla o viene vacía,
      no toca nada (queda la última copia buena).
 
 Uso:  python scripts/sincronizar_pliegos.py
@@ -30,6 +32,10 @@ URL_PLANILLA = os.getenv(
 URL_SENADO = os.getenv(
     "PLIEGOS_SENADO_URL",
     "https://raw.githubusercontent.com/Prosecretaria-Parlamentaria-HSN/hsn-sistema-legislativo/main/data/pliegos_senado.json")
+URL_AGENDA = os.getenv(
+    "PLIEGOS_AGENDA_URL",
+    "https://raw.githubusercontent.com/Prosecretaria-Parlamentaria-HSN/hsn-sistema-legislativo/main/data/agenda.json")
+RE_EXP = re.compile(r"^([A-ZÑ.]+)-(\d+)/(\d+)$")
 UA = "Seguimiento-Extraordinarias/1.0 (sincronizacion de datos publicos)"
 
 
@@ -113,6 +119,46 @@ def superponer(data, senado):
     return data, log
 
 
+def _fecha_reunion(r):
+    """La agenda trae 'fecha' como dd/mm y 'hora' como hh:mm; el año sale del número de boletín (nn/AA)."""
+    try:
+        dd, mm = (int(x) for x in r["fecha"].split("/")[:2])
+        hh, mi = (int(x) for x in (r.get("hora") or "00:00").split(":")[:2])
+        anio = 2000 + int((r.get("boletin_numero") or "").split("/")[1])
+        return datetime(anio, mm, dd, hh, mi)
+    except (KeyError, ValueError, IndexError, AttributeError):
+        return None
+
+
+def marcar_audiencias(data, agenda):
+    """timeline.audiencia = fecha de la audiencia pública ya realizada, según la agenda de la Comisión de Acuerdos
+    (reuniones con modalidad AUDIENCIA PÚBLICA, no suspendidas y con fecha/hora ya pasada, cuyo temario cita al pliego)."""
+    ahora = datetime.now(timezone(timedelta(hours=-3))).replace(tzinfo=None)
+    por_exp = {}
+    for r in (agenda or {}).get("reuniones", []):
+        if r.get("suspendida") or "AUDIENCIA" not in (r.get("modalidad") or "").upper():
+            continue
+        if not any("ACUERDOS" in (c or "").upper() for c in (r.get("comisiones") or [])):
+            continue
+        fecha = _fecha_reunion(r)
+        if not fecha:
+            continue
+        for t in r.get("temario") or []:
+            m = RE_EXP.match((t.get("numero") or "").strip().upper())
+            if m and m.group(1).replace(".", "") == "PE":
+                por_exp.setdefault("PE-%d/%02d" % (int(m.group(2)), int(m.group(3)) % 100), []).append(fecha)
+    marcados = 0
+    for p in data.get("pliegos", []):
+        pasadas = [f for f in por_exp.get(p.get("expediente"), []) if f <= ahora]
+        tl = p.setdefault("timeline", {})
+        if pasadas and not tl.get("audiencia"):
+            tl["audiencia"] = max(pasadas).strftime("%d/%m/%Y")
+            marcados += 1
+    if marcados:
+        print("  pliegos: %d con audiencia pública realizada según la agenda" % marcados)
+    return data
+
+
 def main():
     try:
         planilla = bajar(URL_PLANILLA)
@@ -129,7 +175,13 @@ def main():
     except Exception as e:
         print("AVISO: no se pudo bajar lo del Senado (%s); se publica solo la planilla." % e)
 
+    try:
+        agenda = bajar(URL_AGENDA)
+    except Exception as e:
+        print("AVISO: no se pudo bajar la agenda (%s); no se completan audiencias." % e)
+        agenda = None
     datos, log = superponer(planilla, senado)
+    marcar_audiencias(datos, agenda)
     for linea in log:
         print("  pliegos:", linea)
     datos["senado_generado"] = senado.get("generado")

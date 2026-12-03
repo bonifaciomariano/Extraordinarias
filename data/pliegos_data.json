@@ -685,7 +685,7 @@
      "sesion": "31",
      "fecha": "29/10/2026"
     },
-    "audiencia": null,
+    "audiencia": "27/11/2026",
     "orden_del_dia": null,
     "sancion": null,
     "rechazo": null
@@ -708,7 +708,7 @@
      "sesion": "31",
      "fecha": "29/10/2026"
     },
-    "audiencia": null,
+    "audiencia": "27/11/2026",
     "orden_del_dia": null,
     "sancion": null,
     "rechazo": null
@@ -731,7 +731,7 @@
      "sesion": "31",
      "fecha": "29/10/2026"
     },
-    "audiencia": null,
+    "audiencia": "27/11/2026",
     "orden_del_dia": null,
     "sancion": null,
     "rechazo": null
@@ -754,7 +754,7 @@
      "sesion": "31",
      "fecha": "29/10/2026"
     },
-    "audiencia": null,
+    "audiencia": "27/11/2026",
     "orden_del_dia": null,
     "sancion": null,
     "rechazo": null
@@ -777,7 +777,7 @@
      "sesion": "31",
      "fecha": "29/10/2026"
     },
-    "audiencia": null,
+    "audiencia": "27/11/2026",
     "orden_del_dia": null,
     "sancion": null,
     "rechazo": null
@@ -800,7 +800,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "18/11/2026",
     "orden_del_dia": {
      "numero": "523",
      "anio": "2026",
@@ -828,7 +828,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "522",
      "anio": "2026",
@@ -856,7 +856,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "521",
      "anio": "2026",
@@ -884,7 +884,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "520",
      "anio": "2026",
@@ -912,7 +912,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": null,
     "sancion": null,
     "rechazo": null
@@ -935,7 +935,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "18/11/2026",
     "orden_del_dia": {
      "numero": "519",
      "anio": "2026",
@@ -963,7 +963,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "18/11/2026",
     "orden_del_dia": {
      "numero": "518",
      "anio": "2026",
@@ -991,7 +991,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "517",
      "anio": "2026",
@@ -1019,7 +1019,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "18/11/2026",
     "orden_del_dia": {
      "numero": "516",
      "anio": "2026",
@@ -1047,7 +1047,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "18/11/2026",
     "orden_del_dia": {
      "numero": "515",
      "anio": "2026",
@@ -1075,7 +1075,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "18/11/2026",
     "orden_del_dia": {
      "numero": "514",
      "anio": "2026",
@@ -1103,7 +1103,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "18/11/2026",
     "orden_del_dia": {
      "numero": "513",
      "anio": "2026",
@@ -1131,7 +1131,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "512",
      "anio": "2026",
@@ -1159,7 +1159,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "18/11/2026",
     "orden_del_dia": {
      "numero": "511",
      "anio": "2026",
@@ -1187,7 +1187,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "18/11/2026",
     "orden_del_dia": {
      "numero": "510",
      "anio": "2026",
@@ -1215,7 +1215,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "509",
      "anio": "2026",
@@ -1243,7 +1243,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "508",
      "anio": "2026",
@@ -1271,7 +1271,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "507",
      "anio": "2026",
@@ -1299,7 +1299,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "506",
      "anio": "2026",
@@ -1327,7 +1327,7 @@
      "sesion": "30",
      "fecha": "17/09/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "505",
      "anio": "2026",
@@ -1355,7 +1355,7 @@
      "sesion": "27",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "18/11/2026",
     "orden_del_dia": {
      "numero": "504",
      "anio": "2026",
@@ -1383,7 +1383,7 @@
      "sesion": "27",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "503",
      "anio": "2026",
@@ -1411,7 +1411,7 @@
      "sesion": "27",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "502",
      "anio": "2026",
@@ -1439,7 +1439,7 @@
      "sesion": "27",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "501",
      "anio": "2026",
@@ -1467,7 +1467,7 @@
      "sesion": "27",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "500",
      "anio": "2026",
@@ -1495,7 +1495,7 @@
      "sesion": "27",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "499",
      "anio": "2026",
@@ -1523,7 +1523,7 @@
      "sesion": "27",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "498",
      "anio": "2026",
@@ -1551,7 +1551,7 @@
      "sesion": "26",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "18/11/2026",
     "orden_del_dia": {
      "numero": "497",
      "anio": "2026",
@@ -1579,7 +1579,7 @@
      "sesion": "26",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": null,
     "sancion": null,
     "rechazo": null
@@ -1602,7 +1602,7 @@
      "sesion": "26",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "18/11/2026",
     "orden_del_dia": {
      "numero": "496",
      "anio": "2026",
@@ -1630,7 +1630,7 @@
      "sesion": "26",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "495",
      "anio": "2026",
@@ -1658,7 +1658,7 @@
      "sesion": "26",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "494",
      "anio": "2026",
@@ -1686,7 +1686,7 @@
      "sesion": "26",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "493",
      "anio": "2026",
@@ -1714,7 +1714,7 @@
      "sesion": "26",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "492",
      "anio": "2026",
@@ -1742,7 +1742,7 @@
      "sesion": "26",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "491",
      "anio": "2026",
@@ -1770,7 +1770,7 @@
      "sesion": "26",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "490",
      "anio": "2026",
@@ -1798,7 +1798,7 @@
      "sesion": "26",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "489",
      "anio": "2026",
@@ -1826,7 +1826,7 @@
      "sesion": "26",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "488",
      "anio": "2026",
@@ -1854,7 +1854,7 @@
      "sesion": "26",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "487",
      "anio": "2026",
@@ -1882,7 +1882,7 @@
      "sesion": "26",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "486",
      "anio": "2026",
@@ -1910,7 +1910,7 @@
      "sesion": "26",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "485",
      "anio": "2026",
@@ -1938,7 +1938,7 @@
      "sesion": "26",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "484",
      "anio": "2026",
@@ -1966,7 +1966,7 @@
      "sesion": "25",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "18/11/2026",
     "orden_del_dia": {
      "numero": "483",
      "anio": "2026",
@@ -1994,7 +1994,7 @@
      "sesion": "25",
      "fecha": "27/08/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "482",
      "anio": "2026",
@@ -2246,7 +2246,7 @@
      "sesion": "23",
      "fecha": "16/07/2026"
     },
-    "audiencia": null,
+    "audiencia": "17/11/2026",
     "orden_del_dia": {
      "numero": "481",
      "anio": "2026",
