@@ -15,7 +15,7 @@ const GRUPOS = {
 const FILTROS = [['todos', 'Todos'], ['diputados', 'Diputados'], ['senado', 'Senado'], ['sin_ingresar', 'A enviar por el PEN'], ['pliegos', 'Pliegos']];
 
 let config, temario, docs, docsPorId, pliegos, pliegosDatos, vistaPj;
-const est = { filtro: 'todos', texto: '', vista: 'cards' };
+const est = { filtro: 'todos', texto: '', vista: 'cards', abiertas: new Set() };
 
 /* ---------- Piezas ---------- */
 const pill = (a) => (!a.verificado ? `<span class="pill pend">Por verificar</span>`
@@ -62,8 +62,11 @@ function pliegosBox() {
 
 function tarjeta(a, detalle = false) {
   const tit = detalle ? esc(a.titulo) : `<a href="#/asunto/${a.n}">${esc(a.titulo)}</a>`;
-  return `<article class="card ${a.ubicacion === 'pliegos' ? 'pliegos' : ''} ${a.ubicacion === 'sin_ingresar' || !a.verificado ? 'pen-envio' : ''}" id="asunto-${a.n}">
-    <div class="card-head"><div class="num">${a.n}</div><h3>${tit}</h3></div>
+  const abierta = detalle || est.abiertas.has(a.n);
+  return `<article class="card ${a.ubicacion === 'pliegos' ? 'pliegos' : ''} ${a.ubicacion === 'sin_ingresar' || !a.verificado ? 'pen-envio' : ''} ${abierta ? '' : 'colapsada'}" id="asunto-${a.n}">
+    <div class="card-head"><div class="num">${a.n}</div><h3>${tit}</h3>${detalle ? '' : `<button type="button" class="card-toggle" data-n="${a.n}" aria-expanded="${abierta}" aria-controls="cuerpo-${a.n}" aria-label="${abierta ? 'Contraer' : 'Desplegar'} detalle del asunto ${a.n}"><span aria-hidden="true">▾</span></button>`}</div>
+    ${detalle ? '' : `<div class="card-resumen">${pill(a)}</div>`}
+    <div class="card-cuerpo" id="cuerpo-${a.n}"${abierta ? '' : ' hidden'}>
     <div class="tags">${a.mensaje ? `<span class="tag">${esc(a.mensaje)}</span>` : ''}
       ${a.expedientes.map((e) => `<span class="tag exp">${esc(e.numero)} (${esc(e.camara)})</span>`).join('')}
       ${!a.expedientes.length ? '<span class="tag exp">Sin expediente</span>' : ''}
@@ -71,8 +74,9 @@ function tarjeta(a, detalle = false) {
     ${stepper(a)}${hitos(a)}${votoCamara(a.votacion_diputados, 'Diputados', 'Diputados')}${votoCamara(a.votacion_senado, 'el Senado', 'Senado')}
     ${a.notas ? `<div class="obs ${a.verificado ? '' : 'ambar'}">${esc(a.notas)}</div>` : ''}
     ${a.ubicacion === 'pliegos' ? pliegosBox() : ''}
-    <div class="card-foot">${pill(a)}${a.ubicacion === 'pliegos' ? `<a class="link-btn" href="#/pliegos">Ver pliegos →</a>` : botonesDocs(a)}</div>
+    <div class="card-foot">${detalle ? pill(a) : ''}${a.ubicacion === 'pliegos' ? `<a class="link-btn" href="#/pliegos">Ver pliegos →</a>` : botonesDocs(a)}</div>
     <div class="nota">Actualizado al ${esc(a.actualizado)}</div>
+    </div>
   </article>`;
 }
 
@@ -125,6 +129,7 @@ function portada() {
         <div class="filtros" role="group" aria-label="Filtrar por ubicación">${FILTROS.map((f) => `<button class="chip" data-f="${f[0]}" aria-pressed="${f[0] === est.filtro}">${f[1]}</button>`).join('')}</div>
         <input type="search" id="q" placeholder="Buscar por tema o expediente" aria-label="Buscar por tema o expediente" value="${esc(est.texto)}">
         <div class="spacer"></div>
+        <button class="chip" id="exp-todas" aria-pressed="false">Expandir todas</button>
         <button class="chip" id="v-cards" aria-pressed="${est.vista === 'cards'}">Tarjetas</button>
         <button class="chip" id="v-tabla" aria-pressed="${est.vista === 'tabla'}">Tabla</button>
       </div>
@@ -141,10 +146,28 @@ function portada() {
     $('#contador').textContent = `Mostrando ${l.length} de ${temario.length} asuntos.`;
     $('#cards').classList.toggle('hidden', est.vista !== 'cards');
     $('#tabla-wrap').classList.toggle('hidden', est.vista !== 'tabla');
+    const hay = l.length > 0 && l.every((a) => est.abiertas.has(a.n));
+    $('#exp-todas').textContent = hay ? 'Contraer todas' : 'Expandir todas';
+    $('#exp-todas').classList.toggle('hidden', est.vista !== 'cards');
     $('#v-cards').setAttribute('aria-pressed', est.vista === 'cards'); $('#v-tabla').setAttribute('aria-pressed', est.vista === 'tabla');
   };
   document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => { est.filtro = b.dataset.f; document.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', x === b)); pintar(); }));
   $('#q').addEventListener('input', (e) => { est.texto = e.target.value.toLowerCase().trim(); pintar(); });
+  $('#cards').addEventListener('click', (e) => {
+    const b = e.target.closest('.card-toggle'); if (!b) return;
+    const n = Number(b.dataset.n), card = b.closest('.card'), abrir = !est.abiertas.has(n);
+    abrir ? est.abiertas.add(n) : est.abiertas.delete(n);
+    card.classList.toggle('colapsada', !abrir); card.querySelector('.card-cuerpo').hidden = !abrir;
+    b.setAttribute('aria-expanded', abrir); b.setAttribute('aria-label', `${abrir ? 'Contraer' : 'Desplegar'} detalle del asunto ${n}`);
+    const vis = [...document.querySelectorAll('#cards .card-toggle')].map((x) => Number(x.dataset.n));
+    $('#exp-todas').textContent = vis.every((x) => est.abiertas.has(x)) ? 'Contraer todas' : 'Expandir todas';
+  });
+  $('#exp-todas').onclick = () => {
+    const vis = [...document.querySelectorAll('#cards .card-toggle')].map((x) => Number(x.dataset.n));
+    const todas = vis.length > 0 && vis.every((x) => est.abiertas.has(x));
+    vis.forEach((x) => (todas ? est.abiertas.delete(x) : est.abiertas.add(x)));
+    pintar();
+  };
   $('#v-cards').onclick = () => { est.vista = 'cards'; pintar(); };
   $('#v-tabla').onclick = () => { est.vista = 'tabla'; pintar(); };
   pintar();
