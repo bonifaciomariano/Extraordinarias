@@ -1,6 +1,6 @@
 {
  "generado_al": "2026-10-28",
- "total": 260,
+ "total": 261,
  "provincias": [
   "Buenos Aires",
   "CABA",
@@ -241,6 +241,29 @@
    "provincia": "Buenos Aires",
    "rango": "Juez/a (primera instancia)",
    "fuero": "Otros",
+   "categoria": "sin_audiencia",
+   "timeline": {
+    "ingreso": "30/10/2026",
+    "dado_cuenta": {
+     "sesion": "33",
+     "fecha": "19/11/2026"
+    },
+    "audiencia": null,
+    "orden_del_dia": null,
+    "sancion": null,
+    "rechazo": null
+   },
+   "audiencia_programada": null,
+   "audiencia_sin_dictamen": false
+  },
+  {
+   "expediente": "PE-348/26",
+   "url": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/348.26/PE/AC",
+   "candidato": "FERNANDO JULIAN OLTRA SANTA CRUZ",
+   "cargo": "VOCAL DE LA CAMARA NACIONAL DE APELACIONES EN LO CIVIL DE LA CAPITAL FEDERAL, SALA M",
+   "provincia": "CABA",
+   "rango": "Camarista / Vocal de Cámara",
+   "fuero": "Civil",
    "categoria": "sin_audiencia",
    "timeline": {
     "ingreso": "30/10/2026",
@@ -7147,5 +7170,5 @@
    "audiencia_sin_dictamen": false
   }
  ],
- "senado_generado": "2026-12-04 20:07"
+ "senado_generado": "2026-12-05 19:41"
 }
