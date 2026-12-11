@@ -1,6 +1,6 @@
 {
  "generado_al": "2026-10-28",
- "total": 261,
+ "total": 262,
  "provincias": [
   "Buenos Aires",
   "CABA",
@@ -671,6 +671,29 @@
    "audiencia_sin_dictamen": false
   },
   {
+   "expediente": "PE-330/26",
+   "url": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/330.26/PE/AC",
+   "candidato": "GERMÁN MANUEL MOLDES",
+   "cargo": "VOCAL DE LA CÁMARA FEDERAL DE APELACIONES DE SAN MARTÍN, PROVINCIA DE BUENOS AIRES, SALA II",
+   "provincia": "Buenos Aires",
+   "rango": "Camarista / Vocal de Cámara",
+   "fuero": "Otros",
+   "categoria": "sin_audiencia",
+   "timeline": {
+    "ingreso": "29/10/2026",
+    "dado_cuenta": {
+     "sesion": "33",
+     "fecha": "19/11/2026"
+    },
+    "audiencia": null,
+    "orden_del_dia": null,
+    "sancion": null,
+    "rechazo": null
+   },
+   "audiencia_programada": null,
+   "audiencia_sin_dictamen": false
+  },
+  {
    "expediente": "PE-312/26",
    "url": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/312.26/PE/AC",
    "candidato": "PABLO GARCIARENA",
@@ -701,7 +724,7 @@
    "provincia": "CABA",
    "rango": "Camarista / Vocal de Cámara",
    "fuero": "Penal",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "28/09/2026",
     "dado_cuenta": {
@@ -709,7 +732,12 @@
      "fecha": "29/10/2026"
     },
     "audiencia": "27/11/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "581",
+     "anio": "2026",
+     "fecha_dictamen": "10/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -724,7 +752,7 @@
    "provincia": "Corrientes",
    "rango": "Juez/a (primera instancia)",
    "fuero": "Otros",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "28/09/2026",
     "dado_cuenta": {
@@ -732,7 +760,12 @@
      "fecha": "29/10/2026"
     },
     "audiencia": "27/11/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "580",
+     "anio": "2026",
+     "fecha_dictamen": "10/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -747,7 +780,7 @@
    "provincia": "CABA",
    "rango": "Defensor/a",
    "fuero": "Laboral",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "28/09/2026",
     "dado_cuenta": {
@@ -755,7 +788,12 @@
      "fecha": "29/10/2026"
     },
     "audiencia": "27/11/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "579",
+     "anio": "2026",
+     "fecha_dictamen": "10/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -770,7 +808,7 @@
    "provincia": "San Juan",
    "rango": "Juez/a (primera instancia)",
    "fuero": "Otros",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "28/09/2026",
     "dado_cuenta": {
@@ -778,7 +816,12 @@
      "fecha": "29/10/2026"
     },
     "audiencia": "27/11/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "578",
+     "anio": "2026",
+     "fecha_dictamen": "10/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -7170,5 +7213,5 @@
    "audiencia_sin_dictamen": false
   }
  ],
- "senado_generado": "2026-12-10 14:26"
+ "senado_generado": "2026-12-11 04:54"
 }
