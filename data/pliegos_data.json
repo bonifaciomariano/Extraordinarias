@@ -948,7 +948,7 @@
    "provincia": "CABA",
    "rango": "Camarista / Vocal de Cámara",
    "fuero": "Comercial",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "11/09/2026",
     "dado_cuenta": {
@@ -956,7 +956,12 @@
      "fecha": "17/09/2026"
     },
     "audiencia": "17/11/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "582",
+     "anio": "2026",
+     "fecha_dictamen": "16/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -7213,5 +7218,5 @@
    "audiencia_sin_dictamen": false
   }
  ],
- "senado_generado": "2026-12-16 20:32"
+ "senado_generado": "2026-12-17 17:27"
 }
