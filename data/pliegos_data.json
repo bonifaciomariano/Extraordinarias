@@ -80,7 +80,7 @@
    "provincia": "Nacional / Federal",
    "rango": "Camarista / Vocal de Cámara",
    "fuero": "Penal Económico",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "30/10/2026",
     "dado_cuenta": {
@@ -88,7 +88,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "604",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -126,7 +131,7 @@
    "provincia": "CABA",
    "rango": "Camarista / Vocal de Cámara",
    "fuero": "Comercial",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "30/10/2026",
     "dado_cuenta": {
@@ -134,7 +139,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "603",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -172,7 +182,7 @@
    "provincia": "CABA",
    "rango": "Camarista / Vocal de Cámara",
    "fuero": "Comercial",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "30/10/2026",
     "dado_cuenta": {
@@ -180,7 +190,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "602",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -195,7 +210,7 @@
    "provincia": "CABA",
    "rango": "Defensor/a",
    "fuero": "Penal",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "30/10/2026",
     "dado_cuenta": {
@@ -203,7 +218,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "601",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -218,7 +238,7 @@
    "provincia": "CABA",
    "rango": "Juez/a (primera instancia)",
    "fuero": "Civil",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "30/10/2026",
     "dado_cuenta": {
@@ -226,7 +246,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "600",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -241,7 +266,7 @@
    "provincia": "Buenos Aires",
    "rango": "Juez/a (primera instancia)",
    "fuero": "Otros",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "30/10/2026",
     "dado_cuenta": {
@@ -249,7 +274,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "599",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -264,7 +294,7 @@
    "provincia": "CABA",
    "rango": "Camarista / Vocal de Cámara",
    "fuero": "Civil",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "30/10/2026",
     "dado_cuenta": {
@@ -272,7 +302,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "598",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -287,7 +322,7 @@
    "provincia": "CABA",
    "rango": "Juez/a (primera instancia)",
    "fuero": "Comercial",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "30/10/2026",
     "dado_cuenta": {
@@ -295,7 +330,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "597",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -310,7 +350,7 @@
    "provincia": "Santiago del Estero",
    "rango": "Defensor/a",
    "fuero": "Penal",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "29/10/2026",
     "dado_cuenta": {
@@ -318,7 +358,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "596",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -333,7 +378,7 @@
    "provincia": "CABA",
    "rango": "Camarista / Vocal de Cámara",
    "fuero": "Comercial",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "29/10/2026",
     "dado_cuenta": {
@@ -341,7 +386,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "595",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -379,7 +429,7 @@
    "provincia": "Buenos Aires",
    "rango": "Juez/a (primera instancia)",
    "fuero": "Otros",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "29/10/2026",
     "dado_cuenta": {
@@ -387,7 +437,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "594",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -402,7 +457,7 @@
    "provincia": "Nacional / Federal",
    "rango": "Fiscal",
    "fuero": "Otros",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "29/10/2026",
     "dado_cuenta": {
@@ -410,7 +465,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "593",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -448,7 +508,7 @@
    "provincia": "Santa Fe",
    "rango": "Defensor/a",
    "fuero": "Otros",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "29/10/2026",
     "dado_cuenta": {
@@ -456,7 +516,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "592",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -471,7 +536,7 @@
    "provincia": "Buenos Aires",
    "rango": "Camarista / Vocal de Cámara",
    "fuero": "Penal",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "29/10/2026",
     "dado_cuenta": {
@@ -479,7 +544,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "591",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -494,7 +564,7 @@
    "provincia": "Nacional / Federal",
    "rango": "Defensor/a",
    "fuero": "Casación Penal",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "29/10/2026",
     "dado_cuenta": {
@@ -502,7 +572,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "590",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -517,7 +592,7 @@
    "provincia": "Santa Fe",
    "rango": "Juez/a (primera instancia)",
    "fuero": "Penal",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "29/10/2026",
     "dado_cuenta": {
@@ -525,7 +600,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "589",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -540,7 +620,7 @@
    "provincia": "CABA",
    "rango": "Camarista / Vocal de Cámara",
    "fuero": "Penal",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "29/10/2026",
     "dado_cuenta": {
@@ -548,7 +628,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "588",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -563,7 +648,7 @@
    "provincia": "CABA",
    "rango": "Camarista / Vocal de Cámara",
    "fuero": "Penal Económico",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "29/10/2026",
     "dado_cuenta": {
@@ -571,7 +656,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "587",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -586,7 +676,7 @@
    "provincia": "CABA",
    "rango": "Juez/a (primera instancia)",
    "fuero": "Penal Económico",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "29/10/2026",
     "dado_cuenta": {
@@ -594,7 +684,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "586",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -609,7 +704,7 @@
    "provincia": "CABA",
    "rango": "Camarista / Vocal de Cámara",
    "fuero": "Laboral",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "29/10/2026",
     "dado_cuenta": {
@@ -617,7 +712,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "585",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -632,7 +732,7 @@
    "provincia": "CABA",
    "rango": "Camarista / Vocal de Cámara",
    "fuero": "Penal",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "29/10/2026",
     "dado_cuenta": {
@@ -640,7 +740,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "584",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -678,7 +783,7 @@
    "provincia": "Buenos Aires",
    "rango": "Camarista / Vocal de Cámara",
    "fuero": "Otros",
-   "categoria": "sin_audiencia",
+   "categoria": "con_od",
    "timeline": {
     "ingreso": "29/10/2026",
     "dado_cuenta": {
@@ -686,7 +791,12 @@
      "fecha": "19/11/2026"
     },
     "audiencia": "18/12/2026",
-    "orden_del_dia": null,
+    "orden_del_dia": {
+     "numero": "583",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
     "sancion": null,
     "rechazo": null
    },
@@ -7218,5 +7328,5 @@
    "audiencia_sin_dictamen": false
   }
  ],
- "senado_generado": "2026-12-18 17:02"
+ "senado_generado": "2026-12-19 16:12"
 }
