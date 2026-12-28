@@ -1,6 +1,6 @@
 {
  "generado_al": "2026-10-28",
- "total": 261,
+ "total": 262,
  "provincias": [
   "Buenos Aires",
   "CABA",
@@ -258,6 +258,34 @@
     "audiencia": "18/12/2026",
     "orden_del_dia": {
      "numero": "600",
+     "anio": "2026",
+     "fecha_dictamen": "18/12/2026",
+     "firmantes": null
+    },
+    "sancion": null,
+    "rechazo": null
+   },
+   "audiencia_programada": null,
+   "audiencia_sin_dictamen": false
+  },
+  {
+   "expediente": "PE-349/26",
+   "url": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/349.26/PE/AC",
+   "candidato": "MIRTA GRACIELA MARTINEZ",
+   "cargo": "JUEZA DEL JUZGADO FEDERAL DE PRIMERA INSTANCIA N° 2 DE LA PLATA, PROVINCIA DE BUENOS AIRES",
+   "provincia": "Buenos Aires",
+   "rango": "Juez/a (primera instancia)",
+   "fuero": "Otros",
+   "categoria": "con_od",
+   "timeline": {
+    "ingreso": "30/10/2026",
+    "dado_cuenta": {
+     "sesion": "33",
+     "fecha": "19/11/2026"
+    },
+    "audiencia": "18/12/2026",
+    "orden_del_dia": {
+     "numero": "599",
      "anio": "2026",
      "fecha_dictamen": "18/12/2026",
      "firmantes": null
@@ -7310,5 +7338,5 @@
    "audiencia_sin_dictamen": false
   }
  ],
- "senado_generado": "2026-12-27 17:54"
+ "senado_generado": "2026-12-28 21:49"
 }
